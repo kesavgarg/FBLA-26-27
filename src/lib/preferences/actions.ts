@@ -26,6 +26,7 @@ export async function setDisplayPrefsAction(prefs: DisplayPrefs): Promise<void> 
     largeText: prefs.largeText === true,
     highContrast: prefs.highContrast === true,
     reduceMotion: prefs.reduceMotion === true,
+    bigCursor: prefs.bigCursor === true,
   };
   store.set(DISPLAY_COOKIE, encodeDisplay(clean), {
     path: "/",

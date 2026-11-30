@@ -7,7 +7,8 @@ FBLA Introduction to Programming 2026–27 · Topic: **Local Business Digital Or
 Goodson Drug Co. has served Cumming since 1959 under the motto *"We Serve to Serve Again."* This platform carries that service online: customers browse and order, request refills, log symptoms and request a consult, and a (simulated) doctor must approve before any prescription item can be bought.
 
 **Live:** https://goodson-ordering.vercel.app · **Code:** https://github.com/kesavgarg/FBLA-26-27
-**Status:** all six build phases are complete and deployed. 72 unit tests and 48 browser/database tests pass (see [docs/testing.md](docs/testing.md)).
+
+**Status:** all six build phases are complete and deployed. 76 unit tests and 50 browser/database tests pass (see [docs/testing.md](docs/testing.md)).
 
 ## What it does
 
@@ -24,6 +25,8 @@ Goodson Drug Co. has served Cumming since 1959 under the motto *"We Serve to Ser
 | File | What's in it |
 |---|---|
 | [docs/user-guide.md](docs/user-guide.md) | How to use each part of the app, by role |
+| [docs/libraries.md](docs/libraries.md) | Every library, template, tool and font, with versions and licenses |
+| [docs/attribution.md](docs/attribution.md) | Credit for every outside resource: business facts, effects, design references |
 | [docs/presentation.md](docs/presentation.md) | 7-minute plan, judge questions with answers, backup plan |
 | [docs/feature-map.md](docs/feature-map.md) | Where every feature lives in the code |
 | [docs/database.md](docs/database.md) | Tables, security rules and database functions |

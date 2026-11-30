@@ -89,6 +89,7 @@ export const es: Dictionary = {
     largeText: "Texto más grande",
     highContrast: "Alto contraste",
     reduceMotion: "Reducir movimiento",
+    bigCursor: "Cursor grande",
     saved: "Preferencias de pantalla guardadas",
   },
   roles: {

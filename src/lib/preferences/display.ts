@@ -11,27 +11,34 @@ export type DisplayPrefs = {
   largeText: boolean;
   highContrast: boolean;
   reduceMotion: boolean;
+  /** A large, high-visibility pointer that names what it's over. */
+  bigCursor: boolean;
 };
 
 export const DEFAULT_DISPLAY: DisplayPrefs = {
   largeText: false,
   highContrast: false,
   reduceMotion: false,
+  bigCursor: false,
 };
 
-/** Encode as a short string like "l1c0m0" (no JSON needed in a cookie). */
+/** Encode as a short string like "l1c0m0k0" (no JSON needed in a cookie). */
 export function encodeDisplay(prefs: DisplayPrefs): string {
-  return `l${+prefs.largeText}c${+prefs.highContrast}m${+prefs.reduceMotion}`;
+  return `l${+prefs.largeText}c${+prefs.highContrast}m${+prefs.reduceMotion}k${+prefs.bigCursor}`;
 }
 
-/** Decode the cookie; anything unexpected falls back to the defaults. */
+/**
+ * Decode the cookie; anything unexpected falls back to the defaults.
+ * Cookies saved before the cursor option existed ("l1c0m0") still work.
+ */
 export function decodeDisplay(raw: string | undefined): DisplayPrefs {
-  const match = /^l([01])c([01])m([01])$/.exec(raw ?? "");
+  const match = /^l([01])c([01])m([01])(?:k([01]))?$/.exec(raw ?? "");
   if (!match) return DEFAULT_DISPLAY;
   return {
     largeText: match[1] === "1",
     highContrast: match[2] === "1",
     reduceMotion: match[3] === "1",
+    bigCursor: match[4] === "1",
   };
 }
 
@@ -41,6 +48,7 @@ export function displayAttributes(prefs: DisplayPrefs): Record<string, string | 
     "data-text": prefs.largeText ? "large" : undefined,
     "data-contrast": prefs.highContrast ? "high" : undefined,
     "data-motion": prefs.reduceMotion ? "reduce" : undefined,
+    "data-cursor": prefs.bigCursor ? "big" : undefined,
   };
 }
 

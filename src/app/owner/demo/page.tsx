@@ -1,4 +1,4 @@
-import { CheckCircle2, ListChecks, Presentation, RotateCcw, Users } from "lucide-react";
+import { CheckCircle2, Clock, ListChecks, Presentation, RotateCcw, Users } from "lucide-react";
 import Link from "next/link";
 import { ResetDemoForm } from "@/components/owner/owner-forms";
 import { Alert } from "@/components/ui/alert";
@@ -15,20 +15,32 @@ const ACCOUNTS = [
   { role: "Owner", email: "owner@goodson-demo.example", who: "Lee Hartwell" },
 ];
 
-const MAIN_DEMO: Array<{ who: string; step: string; href?: string }> = [
-  { who: "Customer", step: "Sign in with a passkey (Touch ID) as Margaret.", href: "/login" },
-  { who: "Customer", step: "Browse the shop: search “cough”, open a product.", href: "/shop" },
-  { who: "Customer", step: "Health → Start a symptom check: Cough, “None of these”, severity 8.", href: "/account/health/check" },
-  { who: "Customer", step: "Watch data step: Preview sample data → Import this sample (point out “Simulated”)." },
-  { who: "Customer", step: "Result: “A clinician should look at this” → Send to the doctor." },
-  { who: "Doctor", step: "Sign in as the doctor; open Margaret’s request in the inbox.", href: "/doctor" },
-  { who: "Doctor", step: "Show amoxicillin is greyed out (penicillin allergy). Approve Benzonatate with directions." },
-  { who: "Customer", step: "As Margaret: Doctor requests → Go to the prescription item (now unlocked).", href: "/account/consults" },
-  { who: "Customer", step: "Add to cart → Checkout → choose a pickup time → Place order." },
-  { who: "Staff", step: "Sign in as the pharmacist; the order is at the top of the queue.", href: "/staff" },
-  { who: "Staff", step: "Mark “Being prepared”, then “Ready for pickup” (safety check is green)." },
-  { who: "Customer", step: "As Margaret: the order says Ready for pickup, with the pharmacist’s name.", href: "/account/orders" },
-  { who: "Owner", step: "Overview: the new order appears in today’s chart; Audit log shows every step.", href: "/owner" },
+/**
+ * The 7-minute plan (FBLA: 7-minute presentation, then 3 minutes of
+ * questions). Times are when each part should START on the presenter's clock.
+ */
+const PLAN: Array<{ at: string; part: string; slides: string }> = [
+  { at: "0:00", part: "Hook, problem, what we built", slides: "Slides 1–3" },
+  { at: "0:50", part: "Live demo (3 minutes)", slides: "Slide 4, then the website" },
+  { at: "3:50", part: "How it meets the rating sheet", slides: "Slides 5–11" },
+  { at: "6:00", part: "Documentation, limits and close", slides: "Slides 12–14" },
+  { at: "6:50", part: "Buffer — finish by 7:00, then questions", slides: "" },
+];
+
+const MAIN_DEMO: Array<{ at: string; who: string; step: string; href?: string; optional?: boolean }> = [
+  { at: "0:50", who: "Customer", step: "Sign in with a passkey (Touch ID) as Margaret.", href: "/login" },
+  { at: "1:00", who: "Customer", step: "Browse the shop: search “cough”, open a product.", href: "/shop", optional: true },
+  { at: "1:10", who: "Customer", step: "Health → Start a symptom check: Cough, “None of these”, severity 8.", href: "/account/health/check" },
+  { at: "1:30", who: "Customer", step: "Watch data step: Preview sample data → Import this sample (point out “Simulated”)." },
+  { at: "1:45", who: "Customer", step: "Result: “A clinician should look at this” → Send to the doctor." },
+  { at: "2:00", who: "Doctor", step: "Sign in as the doctor; open Margaret’s request in the inbox.", href: "/doctor" },
+  { at: "2:15", who: "Doctor", step: "Show amoxicillin is greyed out (penicillin allergy). Approve Benzonatate with directions." },
+  { at: "2:40", who: "Customer", step: "As Margaret: Doctor requests → Go to the prescription item (now unlocked).", href: "/account/consults" },
+  { at: "2:55", who: "Customer", step: "Add to cart → Checkout → choose a pickup time → Place order." },
+  { at: "3:15", who: "Staff", step: "Sign in as the pharmacist; the order is at the top of the queue.", href: "/staff" },
+  { at: "3:25", who: "Staff", step: "Mark “Being prepared”, then “Ready for pickup” (safety check is green)." },
+  { at: "3:40", who: "Customer", step: "As Margaret: the order says Ready for pickup, with the pharmacist’s name.", href: "/account/orders" },
+  { at: "3:45", who: "Owner", step: "Overview: the new order appears in today’s chart; Audit log shows every step.", href: "/owner", optional: true },
 ];
 
 const ALTERNATIVES = [
@@ -41,7 +53,7 @@ const ALTERNATIVES = [
   { title: "Budget limit", steps: "Cart → set a $20 spending limit with a $34.99 basket: checkout is blocked with the amount over." },
 ];
 
-/** Everything needed to present: accounts, the 13-step demo, alternatives, reset. */
+/** Everything needed to present: the 7-minute plan, accounts, the 13-step demo, alternatives, reset. */
 export default async function PresenterGuidePage() {
   await requireRole(["owner"], "/owner/demo");
 
@@ -52,8 +64,25 @@ export default async function PresenterGuidePage() {
           <Presentation className="size-7 text-action" aria-hidden="true" />
           Presenter guide
         </h1>
-        <p className="text-lg text-ink/80">A repeatable 7-minute demonstration. Reset before each rehearsal so every run starts the same way.</p>
+        <p className="text-lg text-ink/80">A repeatable presentation that fits the 7-minute limit. Reset before each rehearsal so every run starts the same way.</p>
       </div>
+
+      <Card className="flex flex-col gap-4 p-6 sm:p-8">
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Clock className="size-5 text-action" aria-hidden="true" />
+          The 7 minutes
+        </h2>
+        <p className="text-ink/85">FBLA allows 7 minutes to present, then 3 minutes of questions. Start a timer when you begin; each time is when that part should start.</p>
+        <ol className="divide-y divide-line">
+          {PLAN.map((p) => (
+            <li key={p.at} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:gap-6">
+              <span className="tabular w-16 font-semibold text-action">{p.at}</span>
+              <span className="flex-1 font-semibold">{p.part}</span>
+              <span className="text-sm text-muted">{p.slides}</span>
+            </li>
+          ))}
+        </ol>
+      </Card>
 
       <Card className="flex flex-col gap-4 p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -86,14 +115,18 @@ export default async function PresenterGuidePage() {
       <Card className="flex flex-col gap-4 p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <ListChecks className="size-5 text-action" aria-hidden="true" />
-          Main demonstration (13 steps)
+          Main demonstration (13 steps, 3 minutes)
         </h2>
+        <p className="text-sm text-muted">The time beside each step is when it should start. Running behind? Skip the two steps marked “optional”.</p>
         <ol className="flex flex-col gap-3">
           {MAIN_DEMO.map((s, i) => (
             <li key={i} className="flex gap-4">
               <span className="tabular flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-100 font-semibold text-action">{i + 1}</span>
               <span className="flex flex-col">
-                <span className="text-sm font-semibold text-muted">{s.who}</span>
+                <span className="text-sm font-semibold text-muted">
+                  <span className="tabular text-action">{s.at}</span> · {s.who}
+                  {s.optional && " · optional"}
+                </span>
                 <span>
                   {s.step}{" "}
                   {s.href && (
@@ -124,7 +157,7 @@ export default async function PresenterGuidePage() {
       </Card>
 
       <Alert tone="warning" title="If the Wi-Fi fails">
-        Run the app locally on the laptop (npx supabase start, npm run seed:users, npm run dev) and keep a screen recording of this demo as a backup.
+        Run the app locally on the laptop (start Docker, then npx supabase start and npm run build &amp;&amp; npm start) and play the backup videos if anything goes wrong.
       </Alert>
     </>
   );

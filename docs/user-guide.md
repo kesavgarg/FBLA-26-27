@@ -6,7 +6,7 @@ Live site: https://goodson-ordering.vercel.app · Help inside the app: **Help** 
 ## Everyone
 
 - **Language:** the EN / ES switch in the header (in the ☰ menu on phones). Your choice is remembered.
-- **Accessibility:** the person icon in the header turns on **Large text**, **High contrast** and **Reduce motion**. These are remembered too.
+- **Accessibility:** the person icon in the header turns on **Larger text**, **High contrast**, **Reduce motion** and **Big cursor** (a large pointer with a tag that names the button or link it's over; mouse and trackpad only). These are remembered too.
 - **Keyboard:** press Tab once on any page to show **Skip to content**. Every button and link can be reached with Tab and used with Enter.
 - **Signing in:** use **Sign in with passkey** (Touch ID) if you've added one, or your email and password. **Can’t sign in?** sends a one-time sign-in link to your email.
 

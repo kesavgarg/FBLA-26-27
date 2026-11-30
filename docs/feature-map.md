@@ -90,3 +90,7 @@ Updated at the end of every phase. Use it to answer "show us the code for X" in 
 | Accessibility fixes from the axe scan | `src/components/layout/logo.tsx`, `site-footer.tsx` (`DemoBanner` is now a labelled `aside`), `src/app/shop/page.tsx`, `src/components/auth/passkey-manager.tsx`, `src/components/charts/charts.tsx`, `src/app/account/orders/page.tsx` | link names match visible text, landmarks, heading order, chart bar roles |
 | Large Text on phones | `src/app/globals.css` (`.logo-words`), `src/components/health/severity-chart.tsx` | header fits; hidden data table no longer widens the page |
 | Documentation | `README.md`, `docs/user-guide.md`, `docs/presentation.md`, `docs/testing.md` | user guide, 7-minute plan + judge Q&A, checklist → test map |
+| Menu fix: full-screen panel on every width | `src/components/layout/mobile-menu.tsx` | rendered with a portal so the header's blur can't trap it |
+| Velour "Place order" button | `src/components/effects/velour-bolster.tsx`, `src/components/shop/place-order-button.tsx` | decoration only; submits the real form; plain button when pending or Reduce Motion |
+| Big cursor (Accessibility menu) | `src/components/layout/big-cursor.tsx`, `src/lib/preferences/display.ts` (`bigCursor`, cookie `l…c…m…k…`) | names what it points at; old cookies still read |
+| 7-minute presenter plan | `src/app/owner/demo/page.tsx` | `PLAN` and a start time on each demo step |

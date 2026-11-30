@@ -1,9 +1,8 @@
 "use client";
 
 import { Lock, Store, Truck } from "lucide-react";
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useRef, useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { IDLE_RESULT } from "@/lib/actions/idle";
 import { placeOrderAction } from "@/lib/actions/orders";
@@ -13,6 +12,7 @@ import type { SlotLike } from "@/lib/domain/slots";
 import { formatCents } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/provider";
 import { cx } from "@/lib/utils";
+import { PlaceOrderButton } from "./place-order-button";
 import { PriceSummary } from "./price-summary";
 import { SlotPicker } from "./slot-picker";
 
@@ -39,6 +39,7 @@ export function CheckoutForm({
   const [method, setMethod] = useState<FulfillmentMethod>("pickup");
   const totals = calculateOrderTotals(lines, method, rates);
   const err = state.fieldErrors ?? {};
+  const formRef = useRef<HTMLFormElement>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +59,7 @@ export function CheckoutForm({
   ];
 
   return (
-    <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start" noValidate>
+    <form ref={formRef} onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start" noValidate>
       <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
 
       <div className="flex min-w-0 flex-col gap-8">
@@ -134,9 +135,12 @@ export function CheckoutForm({
         <h2 className="text-lg font-semibold">{t.checkout.reviewTitle}</h2>
         <PriceSummary totals={totals} t={t} taxRateBps={rates.taxRateBps} />
         <div aria-live="polite">{state.status === "error" && state.message && <Alert tone="danger">{state.message}</Alert>}</div>
-        <Button type="submit" size="lg" pending={pending}>
-          {pending ? t.checkout.placingOrder : `${t.checkout.placeOrder} · ${formatCents(totals.totalCents)}`}
-        </Button>
+        <PlaceOrderButton
+          label={`${t.checkout.placeOrder} · ${formatCents(totals.totalCents)}`}
+          pending={pending}
+          pendingLabel={t.checkout.placingOrder}
+          onPress={() => formRef.current?.requestSubmit()}
+        />
       </div>
     </form>
   );

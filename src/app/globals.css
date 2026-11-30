@@ -140,6 +140,16 @@ body {
   }
 }
 
+/* Big cursor (Accessibility menu): the site draws its own large pointer
+   (components/layout/big-cursor.tsx), so hide the system one on devices
+   with a mouse or trackpad. Touch screens are unaffected. */
+@media (pointer: fine) {
+  html[data-cursor="big"],
+  html[data-cursor="big"] * {
+    cursor: none !important;
+  }
+}
+
 /* Shared content width: equal left and right edges on every page. */
 .wrap {
   width: 100%;

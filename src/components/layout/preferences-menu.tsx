@@ -56,7 +56,7 @@ export function LanguageSwitch() {
 }
 
 /**
- * Accessibility menu: larger text, high contrast, reduced motion.
+ * Accessibility menu: larger text, high contrast, reduced motion, big cursor.
  * Changes apply instantly (by setting data attributes on <html>) and are
  * saved in a cookie so the next page loads in the same mode.
  */
@@ -107,6 +107,7 @@ export function AccessibilityMenu({ initial }: { initial: DisplayPrefs }) {
     { key: "largeText", label: t.prefs.largeText },
     { key: "highContrast", label: t.prefs.highContrast },
     { key: "reduceMotion", label: t.prefs.reduceMotion },
+    { key: "bigCursor", label: t.prefs.bigCursor },
   ];
 
   return (

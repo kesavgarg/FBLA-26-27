@@ -92,6 +92,7 @@ export const en = {
     largeText: "Larger text",
     highContrast: "High contrast",
     reduceMotion: "Reduce motion",
+    bigCursor: "Big cursor",
     saved: "Display settings saved",
   },
   roles: {

@@ -12,14 +12,30 @@ The click-by-click demo script lives in the app: **Owner → Presenter guide** (
 
 ## 7-minute plan
 
-| Time | Part | What to show |
+Hard limit: 7 minutes (FBLA gives a one-minute warning), then 3 minutes of questions. Start a timer when you begin. The times below are when each slide should **start**; the deck's speaker notes carry the same times.
+
+| Clock | Slide | What to say or show |
 |---|---|---|
-| 0:00 | Hook | Goodson Drug has served Cumming since 1959 under the motto "We Serve to Serve Again." This system carries that service online. Show the home page and the **About** timeline. |
-| 0:30 | Problem | Customers want easy refills and ordering. Pharmacists want fewer phone calls and safer handoffs to doctors. |
-| 1:00 | Live demo | Presenter guide steps 1–13: Touch ID sign-in → symptom check with the simulated watch sample → doctor approves (amoxicillin greyed out for the penicillin allergy) → item unlocks → checkout → pharmacist prepares → "Ready for pickup". |
-| 4:30 | Safety moment | Pick one or two alternates from the guide: the **Emergency screen** (red-flag answer) and the **Allergy block**. |
-| 5:30 | Under the hood | The data model (`docs/database.md`), the server-side Rx gate in `place_order`, and one function you're proud of (`triageSymptoms` or `calculateOrderTotals`). |
-| 6:30 | Close | Limitations (fictional data, simulated payment, simulated doctor, no real HealthKit), future work (`docs/future-healthkit.md`), what you learned. |
+| 0:00 | 1 · Cover | Hook: Goodson Drug has served Cumming since 1959 under the motto "We Serve to Serve Again." Names. |
+| 0:20 | 2 · Problem | One line per card: customers, pharmacists, the owner. |
+| 0:35 | 3 · Four users | Read the big idea: prescription items stay locked until a doctor approves them. |
+| 0:50 | 4 · Live demo | **Three minutes on the website**, following Owner → Presenter guide (each step shows its start time). |
+| 3:50 | 5 · User experience | Help assistant (interactive Q&A), navigation, Accessibility menu incl. the big cursor. |
+| 4:10 | 6 · Input validation | Format and meaning, checked in three places. |
+| 4:25 | 7 · Prescription lock | Database re-checks; two buyers and the last item. |
+| 4:45 | 8 · Reports | Dates, grouping, columns, CSV and print. |
+| 5:05 | 9 · Data storage | 15 seconds: tables, lists, whole cents. |
+| 5:20 | 10 · Code quality | Layers, then `calculateOrderTotals`. |
+| 5:45 | 11 · Testing | The four numbers. |
+| 6:00 | 12 · Documentation | The four required documents, one card each. |
+| 6:20 | 13 · Limits | Limits, what's next, one thing you learned. |
+| 6:40 | 14 · Close | Motto line, thank you. Done by **6:50**, 10 seconds to spare. |
+| — | 15 · Backup | Rating-sheet map, only if a judge asks. |
+
+**If you're behind:**
+- At 2:00 in the demo: skip step 2 (shop search) and step 13 (owner view).
+- At 5:05: skip slide 9 (data storage). It's also covered in `docs/source-code.md` if a judge asks.
+- The emergency screen and the other alternative demos are for questions, not the 7 minutes.
 
 ## Judge questions: honest answers with code to point at
 

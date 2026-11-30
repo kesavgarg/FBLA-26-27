@@ -141,3 +141,33 @@ test("a very small window (320 px) never scrolls sideways", async ({ page }) => 
     expect(await sideScroll(page, path), path).toBeLessThanOrEqual(0);
   }
 });
+
+test("the menu (☰) covers the whole screen, even under the blurred header", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  const box = await menu.evaluate((el) => ({ parent: el.parentElement?.tagName, h: el.getBoundingClientRect().height, bg: getComputedStyle(el).backgroundColor }));
+  expect(box.parent).toBe("BODY");
+  expect(box.h).toBe(800);
+  expect(box.bg).not.toBe("rgba(0, 0, 0, 0)");
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+});
+
+test("big cursor: switched on from the Accessibility menu, names what it points at, kept after reload", async ({ page }) => {
+  await page.goto("/shop");
+  await page.getByRole("button", { name: "Accessibility" }).click();
+  await page.getByRole("switch", { name: "Big cursor" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-cursor", "big");
+  await page.keyboard.press("Escape");
+
+  const card = page.getByRole("link", { name: /Family First Aid Kit/ });
+  const b = (await card.boundingBox())!;
+  await page.mouse.move(b.x + 40, b.y + 40, { steps: 5 });
+  await expect(page.getByText("Family First Aid Kit, 140 pieces", { exact: true }).last()).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-cursor", "big");
+});
