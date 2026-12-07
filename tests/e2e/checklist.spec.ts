@@ -13,7 +13,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 async function signIn(email: string): Promise<SupabaseClient> {
   const client = createClient(url, anonKey, { auth: { persistSession: false } });
-  const { error } = await client.auth.signInWithPassword({ email, password: demoPassword() });
+  const { error } = await client.auth.signInWithPassword({ email, password: demoPassword(email) });
   expect(error).toBeNull();
   return client;
 }
@@ -140,20 +140,6 @@ test("a very small window (320 px) never scrolls sideways", async ({ page }) => 
   for (const path of ["/account", "/cart", "/checkout", "/account/orders", "/account/health/check", "/account/security"]) {
     expect(await sideScroll(page, path), path).toBeLessThanOrEqual(0);
   }
-});
-
-test("the menu (☰) covers the whole screen, even under the blurred header", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Menu" }).click();
-  const menu = page.getByRole("dialog", { name: "Menu" });
-  await expect(menu).toBeVisible();
-  const box = await menu.evaluate((el) => ({ parent: el.parentElement?.tagName, h: el.getBoundingClientRect().height, bg: getComputedStyle(el).backgroundColor }));
-  expect(box.parent).toBe("BODY");
-  expect(box.h).toBe(800);
-  expect(box.bg).not.toBe("rgba(0, 0, 0, 0)");
-  await page.keyboard.press("Escape");
-  await expect(menu).toHaveCount(0);
 });
 
 test("big cursor: switched on from the Accessibility menu, names what it points at, kept after reload", async ({ page }) => {

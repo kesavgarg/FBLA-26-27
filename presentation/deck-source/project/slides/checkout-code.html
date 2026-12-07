@@ -1,0 +1,14 @@
+<section id="checkout-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">5 · Cart and checkout · code</p><h2 class="title">Adding up an order, in whole cents</h2></div>
+<div class="layer"><p class="name">One loop</p><p class="what">Two running totals: everything, and the taxable part.</p></div>
+<div class="layer"><p class="name">Whole cents</p><p class="what">No rounding errors from decimals.</p></div>
+<div class="layer"><p class="name">Rules in one place</p><p class="what">Tax and delivery fee each have their own function.</p></div>
+</div>
+<div class="code"><p><span class="cmt">/**&#160;Add&#160;up&#160;an&#160;order.&#160;One&#160;loop,&#160;two&#160;running&#160;totals.&#160;*/</span><br><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;calculateOrderTotals(lines,&#160;method,&#160;rates)&#160;{<br>&#160;&#160;<span class="kw">let</span>&#160;subtotalCents&#160;=&#160;0;<br>&#160;&#160;<span class="kw">let</span>&#160;taxableSubtotalCents&#160;=&#160;0;<br>&#160;&#160;<span class="kw">for</span>&#160;(<span class="kw">const</span>&#160;line&#160;<span class="kw">of</span>&#160;lines)&#160;{<br>&#160;&#160;&#160;&#160;<span class="kw">const</span>&#160;lineTotal&#160;=&#160;line.unitPriceCents&#160;*&#160;line.quantity;<br>&#160;&#160;&#160;&#160;subtotalCents&#160;+=&#160;lineTotal;<br>&#160;&#160;&#160;&#160;<span class="kw">if</span>&#160;(line.taxable)&#160;taxableSubtotalCents&#160;+=&#160;lineTotal;<br>&#160;&#160;}<br>&#160;&#160;<span class="kw">const</span>&#160;taxCents&#160;=<br>&#160;&#160;&#160;&#160;calculateTax(taxableSubtotalCents,&#160;rates.taxRateBps);<br>&#160;&#160;<span class="kw">const</span>&#160;deliveryFeeCents&#160;=<br>&#160;&#160;&#160;&#160;calculateDeliveryFee(subtotalCents,&#160;method,&#160;rates);<br>&#160;&#160;<span class="kw">return</span>&#160;{&#160;subtotalCents,&#160;taxCents,&#160;deliveryFeeCents,<br>&#160;&#160;&#160;&#160;totalCents:&#160;subtotalCents&#160;+&#160;taxCents&#160;+&#160;deliveryFeeCents&#160;};<br>}</p></div>
+</div>
+<p class="foot">From src/lib/domain/pricing.ts (shortened)</p>
+<p class="num"></p>
+<aside>KESAV: All money is stored in whole cents, so there are no decimal rounding errors. One loop keeps two running totals: everything, and just the taxable part. Tax and delivery each have their own small function, and the database recalculates the total when the order is placed, so nobody can change the price in the browser.</aside>
+</section>

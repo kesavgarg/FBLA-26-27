@@ -7,7 +7,8 @@ import { cx } from "@/lib/utils";
 const TABS = [
   { href: "/staff", label: "Orders" },
   { href: "/staff/refills", label: "Refills" },
-  { href: "/staff/inventory", label: "Inventory" },
+  { href: "/staff/inventory", label: "Products & stock" },
+  { href: "/staff/prescriptions", label: "Prescriptions" },
 ];
 
 /** Tabs across the top of the staff workspace. */

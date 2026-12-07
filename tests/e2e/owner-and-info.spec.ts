@@ -47,7 +47,7 @@ test("demo reset works from the presenter guide and is audited", async ({ page }
   await expect(page.getByText("Type RESET to confirm.").last()).toBeVisible();
   await page.getByLabel("Type RESET to confirm").fill("RESET");
   await page.getByRole("button", { name: "Reset demo data" }).click();
-  await expect(page.getByText(/Demo restored: 34 products/)).toBeVisible();
+  await expect(page.getByText(/Demo restored: 48 products/)).toBeVisible();
   await page.goto("/owner/audit?type=admin");
   await expect(page.getByText("Demo reset").first()).toBeVisible();
 });

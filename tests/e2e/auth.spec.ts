@@ -44,7 +44,7 @@ test("wrong password shows a clear error", async ({ page }) => {
 
 test("a customer cannot open staff, doctor or owner pages", async ({ page }) => {
   await signInWithPassword(page, DEMO.margaret);
-  await expect(page).toHaveURL(/\/account$/);
+  await expect(page).toHaveURL(/\/dashboard$/);
   for (const path of ["/staff", "/doctor", "/owner"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/forbidden$/);
@@ -75,8 +75,8 @@ test("a customer can add a passkey and sign in with it", async ({ page }) => {
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.getByRole("button", { name: "Sign in with passkey" }).click();
-  await expect(page).toHaveURL(/\/account$/);
-  await expect(page.getByRole("heading", { name: /Hello, Daniel/ })).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("heading", { level: 1, name: /Daniel/ })).toBeVisible();
 
   // Clean up so the test can run again.
   await page.goto("/account/security");

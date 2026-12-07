@@ -1,0 +1,127 @@
+/* Goodson Drug Co. deck — the website's colours: white + baby blue, navy ink. */
+:root {
+  --navy: #0E2235;
+  --ink: #18324B;
+  --soft: #44586D;
+  --light: #F7FAFC;
+  --sky: #EAF4FB;
+  --sky-line: #CFE4F3;
+  --baby: #A9D8F5;
+  --action: #1F6FA8;
+  --amber: #C77A16;
+  --on-dark: #C9DDEC;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+section {
+  background: var(--light);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  counter-increment: page;
+}
+section.dark { background: var(--navy); color: #F2F7FB; }
+section.tint { background: var(--sky); }
+
+/* Type scale: 120 / 64 / 40 / 30 / 24 */
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--action); }
+section.dark .eyebrow { color: var(--baby); }
+.title { font-family: 'Fraunces', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.08; color: var(--ink); }
+section.dark .title { color: #F2F7FB; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.lead { font-size: 30px; line-height: 1.45; color: var(--soft); }
+section.dark .lead { color: var(--on-dark); }
+.body { font-size: 30px; line-height: 1.45; color: var(--soft); }
+.small { font-size: 24px; line-height: 1.45; color: var(--soft); }
+section.dark .small { color: var(--on-dark); }
+
+/* Footer band */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1200px; font-size: 24px; color: #7D8FA3; }
+.num { position: absolute; right: 128px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; font-weight: 600; color: var(--action); }
+.num::after { content: counter(page); }
+section.dark .foot { color: #7F9DB6; }
+section.dark .num { color: var(--baby); }
+
+/* Layout */
+.split { display: flex; gap: 72px; align-items: center; flex: 1; }
+.split .col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.row { display: flex; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+
+/* Cards */
+.card { flex: 1; background: #FFFFFF; border: 1px solid var(--sky-line); border-top: 6px solid var(--baby); border-radius: 20px; padding: 36px 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+.card h3 { font-size: 40px; font-weight: 600; color: var(--ink); }
+.card .body { font-size: 28px; }
+.card .who { font-size: 24px; font-weight: 600; color: var(--action); }
+.card.req { border-top-color: var(--action); }
+
+/* Numbered points */
+.point { display: flex; gap: 24px; align-items: flex-start; }
+.badge { width: 56px; height: 56px; border-radius: 28px; background: var(--action); color: #FFFFFF; font-size: 26px; font-weight: 700; line-height: 56px; text-align: center; flex: none; }
+.point .txt { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.point h3 { font-size: 36px; font-weight: 600; color: var(--ink); }
+.point .body { font-size: 28px; }
+
+/* Screenshots */
+.shot { border-radius: 18px; border: 1px solid var(--sky-line); box-shadow: 0 18px 48px rgba(14,34,53,0.16); object-fit: contain; background: #FFFFFF; }
+section.dark .shot { border-color: #24415E; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+
+/* Flow of steps (demo slide) */
+.flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
+.step { background: #14324F; border: 1px solid #24507A; border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; gap: 16px; animation: rise 500ms ease-out both; animation-delay: calc(var(--i) * 110ms); }
+.step .badge { background: var(--baby); color: var(--navy); width: 48px; height: 48px; line-height: 48px; font-size: 24px; }
+.step p { font-size: 26px; line-height: 1.3; color: #EAF3FA; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Big numbers */
+.stat { flex: 1; background: #FFFFFF; border: 1px solid var(--sky-line); border-radius: 20px; padding: 40px 36px; display: flex; flex-direction: column; gap: 12px; }
+.stat .big { font-family: 'Fraunces', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1; color: var(--action); }
+.stat .cap { font-size: 28px; line-height: 1.35; color: var(--soft); }
+
+/* Code panel */
+.code { background: var(--navy); border-radius: 20px; padding: 40px 44px; width: 1010px; flex: none; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; color: #D9EEFB; }
+.code .cmt { color: #7FA8C6; }
+.code .kw { color: var(--baby); }
+
+/* Layer list (code slide) */
+.layer { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--sky-line); }
+.layer .name { font-size: 30px; font-weight: 600; color: var(--ink); }
+.layer .what { font-size: 24px; color: var(--soft); }
+
+/* Tables */
+table { font-size: 26px; color: var(--ink); }
+
+/* Docs slide links */
+.link { font-size: 24px; color: var(--action); }
+.tag { font-size: 24px; font-weight: 600; color: var(--action); }
+.also { display: flex; gap: 20px; }
+.chip { background: #FFFFFF; border: 1px solid var(--sky-line); border-radius: 999px; padding: 14px 26px; font-size: 26px; color: var(--ink); }
+.chip a { color: var(--action); text-decoration: none; }
+
+/* Cover + close */
+.cover-name { font-family: 'Fraunces', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1; color: #F2F7FB; }
+.motto { font-family: 'Fraunces', Georgia, serif; font-size: 40px; font-weight: 600; color: var(--baby); }
+.statement { font-family: 'Fraunces', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1.05; color: #F2F7FB; }
+
+/* 2026-12 rebuild */
+.names { font-size: 30px; font-weight: 600; color: #F2F7FB; }
+.statement-sm { font-family: 'Fraunces', Georgia, serif; font-size: 40px; font-weight: 600; color: var(--action); }
+.live { display: inline-block; background: var(--amber); color: #FFFFFF; font-weight: 700; font-size: 20px; letter-spacing: 2px; border-radius: 8px; padding: 2px 10px; margin-right: 10px; }
+.foot { width: 1500px; }
+.stack { position: relative; width: 900px; height: 640px; flex: none; }
+.stack .shot { position: absolute; left: 0; top: 0; }
+.stack .shot.back { left: 300px; top: 270px; }
+.duo { display: flex; gap: 72px; }
+.duo .side { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.duo .who { font-size: 30px; font-weight: 700; color: var(--action); }
+.duo .body { font-size: 26px; }
+.card .who { font-size: 24px; }
+.card .body + .body { margin-top: -6px; }
+.shot.page { object-fit: contain; background: #FFFFFF; flex: none; }
+.point h3 { font-size: 32px; }
+.point .body { font-size: 26px; }
+.split .col { gap: 24px; }

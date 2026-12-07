@@ -5,19 +5,21 @@ import globalSetup from "./global-setup";
 export const DEMO = {
   owner: "owner@goodson-demo.example",
   staff: "pharmacist@goodson-demo.example",
-  doctor: "doctor@goodson-demo.example",
+  // The presentation doctor login can be set in .env.local (DEMO_DOCTOR_EMAIL).
+  doctor: process.env.DEMO_DOCTOR_EMAIL?.toLowerCase() ?? "doctor@goodson-demo.example",
   margaret: "margaret@goodson-demo.example",
   daniel: "daniel@goodson-demo.example",
 } as const;
 
-export function demoPassword(): string {
+export function demoPassword(email?: string): string {
+  if (email && email === DEMO.doctor && process.env.DEMO_DOCTOR_PASSWORD) return process.env.DEMO_DOCTOR_PASSWORD;
   const password = process.env.DEMO_USER_PASSWORD;
   if (!password) throw new Error("Set DEMO_USER_PASSWORD (run tests with: npm run test:e2e)");
   return password;
 }
 
 /** Sign in with the email + password fallback form. */
-export async function signInWithPassword(page: Page, email: string, password = demoPassword()) {
+export async function signInWithPassword(page: Page, email: string, password = demoPassword(email)) {
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);

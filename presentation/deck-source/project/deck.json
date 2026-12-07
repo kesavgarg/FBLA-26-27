@@ -1,0 +1,87 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-27T02:40:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Goodson Drug Co. — FBLA Presentation",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "partner",
+    "landing",
+    "landing-code",
+    "login",
+    "login-code",
+    "dashboard",
+    "dashboard-code",
+    "shop",
+    "product",
+    "order-code",
+    "checkout",
+    "checkout-code",
+    "team",
+    "team-code",
+    "calm",
+    "calm-code",
+    "survey",
+    "survey-code",
+    "profile",
+    "profile-code",
+    "close",
+    "docs-intro",
+    "doc-readme",
+    "doc-source",
+    "doc-libraries",
+    "doc-attribution",
+    "future"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Who we are and why Goodson.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Landing, sign-in and the dashboard: features, live, code.",
+      "start": "landing"
+    },
+    "s3": {
+      "description": "Ordering, checkout and the people behind the counter.",
+      "start": "shop"
+    },
+    "s4": {
+      "description": "Accessibility, Relax, symptom check, refills and profile.",
+      "start": "calm"
+    },
+    "s5": {
+      "description": "The close.",
+      "start": "close"
+    },
+    "s6": {
+      "description": "If we have time: documentation, future work and how we built it.",
+      "start": "docs-intro"
+    }
+  },
+  "faces": {
+    "fraunces": {
+      "family": "Fraunces",
+      "href": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap"
+    }
+  },
+  "designSystems": []
+}

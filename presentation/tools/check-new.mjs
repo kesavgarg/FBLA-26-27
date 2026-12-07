@@ -1,0 +1,48 @@
+// Quick visual check of the velour checkout button and the big cursor.
+import { chromium } from "@playwright/test";
+const OUT = process.argv[2];
+const B = "http://localhost:3000";
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const page = await ctx.newPage();
+const errors = [];
+page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+page.on("pageerror", (e) => errors.push(e.message));
+await page.goto(B + "/login");
+await page.getByLabel("Email").fill("margaret@goodson-demo.example");
+await page.getByLabel("Password", { exact: true }).fill(process.env.DEMO_USER_PASSWORD);
+await page.getByRole("button", { name: "Sign in with password" }).click();
+await page.waitForURL(/account/);
+await page.goto(B + "/shop/select-acetaminophen-500");
+await page.getByRole("button", { name: "Add to cart" }).click();
+await page.getByText("Added to your cart.").waitFor();
+await page.goto(B + "/checkout");
+const btn = page.getByRole("button", { name: /Place order/ });
+await btn.waitFor();
+await page.waitForTimeout(1500);
+const card = page.locator("form > div").last();
+await card.screenshot({ path: `${OUT}/velour-rest.png` });
+const box = await btn.boundingBox();
+await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2, { steps: 8 });
+await page.waitForTimeout(700);
+await card.screenshot({ path: `${OUT}/velour-hover.png` });
+console.log("buttons named Place order:", await page.getByRole("button", { name: /Place order/ }).count());
+// Submitting without a time shows the field error; with one, the order goes through.
+await btn.click();
+await page.getByText("Choose a pickup time.").waitFor();
+await page.locator('label:has(input[name="slotId"]:not([disabled]))').first().click();
+await page.getByRole("button", { name: /Place order/ }).click();
+await page.waitForURL(/placed=1/, { timeout: 15000 });
+console.log("order placed:", await page.getByRole("heading", { name: "Thank you. Your order is in." }).isVisible());
+// Big cursor.
+await ctx.addCookies([{ name: "gd_display", value: "l0c0m0k1", url: B }]);
+await page.goto(B + "/shop");
+await page.mouse.move(200, 200);
+const link = page.getByRole("link", { name: /Family First Aid Kit/ });
+const lb = await link.boundingBox();
+await page.mouse.move(lb.x + 60, lb.y + 80, { steps: 10 });
+await page.waitForTimeout(600);
+await page.screenshot({ path: `${OUT}/cursor.png`, clip: { x: lb.x - 40, y: lb.y - 20, width: 560, height: 360 } });
+console.log("tag text:", await page.locator("div.bg-action.rounded-full.truncate").innerText());
+console.log("errors:", errors.length ? errors.slice(0, 5) : "none");
+await browser.close();

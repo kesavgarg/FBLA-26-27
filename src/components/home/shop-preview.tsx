@@ -16,6 +16,8 @@ const CATEGORY_PICTURE: Record<(typeof CATEGORIES)[number], string> = {
   personal_care: "spf-50-sunscreen",
   health_essentials: "digital-thermometer",
   gifts: "get-well-basket",
+  home_medical: "wheelchair-folding",
+  remedies: "clove-oil",
   prescription: "rx-lisinopril-10",
 };
 

@@ -1,0 +1,14 @@
+<section id="profile-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">9 · Profile · code</p><h2 class="title">Every private page starts with one line</h2></div>
+<div class="layer"><p class="name">Not signed in?</p><p class="what">Send them to sign in, then back here.</p></div>
+<div class="layer"><p class="name">Wrong role?</p><p class="what">A friendly “not allowed” page.</p></div>
+<div class="layer"><p class="name">Otherwise</p><p class="what">The page gets the signed-in user.</p></div>
+</div>
+<div class="code"><p><span class="kw">export</span>&#160;<span class="kw">async</span>&#160;<span class="kw">function</span>&#160;requireRole(<br>&#160;&#160;allowed:&#160;readonly&#160;Role[],&#160;returnTo?:&#160;string)&#160;{<br>&#160;&#160;<span class="kw">const</span>&#160;user&#160;=&#160;<span class="kw">await</span>&#160;getSessionUser();<br>&#160;&#160;<span class="kw">if</span>&#160;(!user)&#160;{<br>&#160;&#160;&#160;&#160;redirect(returnTo<br>&#160;&#160;&#160;&#160;&#160;&#160;?&#160;`/login?next=${encodeURIComponent(returnTo)}`<br>&#160;&#160;&#160;&#160;&#160;&#160;:&#160;&quot;/login&quot;);<br>&#160;&#160;}<br>&#160;&#160;<span class="kw">if</span>&#160;(!allowed.includes(user.role))&#160;redirect(&quot;/forbidden&quot;);<br>&#160;&#160;<span class="kw">return</span>&#160;user;<br>}<br><br><span class="cmt">//&#160;src/app/account/page.tsx</span><br><span class="kw">const</span>&#160;user&#160;=&#160;<span class="kw">await</span>&#160;requireRole(<br>&#160;&#160;[&quot;customer&quot;,&#160;&quot;staff&quot;,&#160;&quot;doctor&quot;,&#160;&quot;owner&quot;],&#160;&quot;/account&quot;);</p></div>
+</div>
+<p class="foot">From src/lib/auth/session.ts</p>
+<p class="num"></p>
+<aside>KESAV: Every private page starts with requireRole. If you&#x27;re not signed in, it sends you to sign in and remembers where you were going. If your role isn&#x27;t allowed, you get a not-allowed page. Otherwise the page receives the user. Combined with the database rules, that&#x27;s two locks on every page.</aside>
+</section>

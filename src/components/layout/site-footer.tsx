@@ -6,7 +6,7 @@ import { Logo } from "./logo";
 export async function SiteFooter() {
   const { t } = await getDictionary();
   return (
-    <footer className="mt-auto border-t print:hidden border-line bg-sky-50">
+    <footer className="mt-auto border-t border-line bg-sky-50 pb-24 xl:pb-0 print:hidden">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr]">
         <div className="flex flex-col gap-4">
           <Logo />
@@ -47,6 +47,21 @@ export async function SiteFooter() {
                   className="inline-flex min-h-11 items-center text-action hover:underline"
                 >
                   {t.footer.help}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="inline-flex min-h-11 items-center text-action hover:underline">
+                  {t.footer.services}
+                </Link>
+              </li>
+              <li>
+                <Link href="/relax" className="inline-flex min-h-11 items-center text-action hover:underline">
+                  {t.footer.relax}
+                </Link>
+              </li>
+              <li>
+                <Link href="/credits" className="inline-flex min-h-11 items-center text-action hover:underline">
+                  {t.footer.credits}
                 </Link>
               </li>
             </ul>

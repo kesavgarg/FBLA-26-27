@@ -8,12 +8,14 @@
  */
 import { enHealth } from "./en-health";
 import { enInfo } from "./en-info";
+import { enPartner } from "./en-partner";
 import { enShop } from "./en-shop";
 
 export const en = {
   ...enShop,
   ...enHealth,
   ...enInfo,
+  ...enPartner,
   meta: {
     title: "Goodson Drug Co. — Order online",
     description:
@@ -61,7 +63,7 @@ export const en = {
   },
   demo: {
     banner:
-      "Student demo with fictional patients, products and prices. Not affiliated with or endorsed by Goodson Drug Co.",
+      "Student demo shaped with input from Goodson Drug Co. Patients, prescriptions and prices are fictional, and no real orders or payments are made.",
     notMedicalAdvice: "Demo only. Not medical advice.",
     noticeLabel: "Demo notice",
   },
@@ -186,10 +188,13 @@ export const en = {
   },
   footer: {
     disclaimer:
-      "Independent student project for the FBLA Introduction to Programming event. Goodson Drug Co. does not use, sponsor or endorse this software. All patient data, prescriptions, products and prices are fictional.",
+      "Student project for the FBLA Introduction to Programming event, built after talking with Goodson Drug Co. about what they need. It is a demonstration, not Goodson’s live ordering system. Patient data, prescriptions, product brands and prices are fictional.",
     privacy: "Privacy by design",
     help: "Help center",
     about: "About Goodson",
+    services: "Services",
+    relax: "Relax",
+    credits: "Photo credits",
   },
 };
 

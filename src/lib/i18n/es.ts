@@ -1,6 +1,7 @@
 import type { Dictionary } from "./en";
 import { esHealth } from "./es-health";
 import { esInfo } from "./es-info";
+import { esPartner } from "./es-partner";
 import { esShop } from "./es-shop";
 
 /**
@@ -11,6 +12,7 @@ export const es: Dictionary = {
   ...esShop,
   ...esHealth,
   ...esInfo,
+  ...esPartner,
   meta: {
     title: "Goodson Drug Co. — Pedidos en línea",
     description:
@@ -58,7 +60,7 @@ export const es: Dictionary = {
   },
   demo: {
     banner:
-      "Demostración estudiantil con pacientes, productos y precios ficticios. No está afiliada ni respaldada por Goodson Drug Co.",
+      "Demostración estudiantil hecha con ideas de Goodson Drug Co. Los pacientes, recetas y precios son ficticios, y no se hacen pedidos ni pagos reales.",
     notMedicalAdvice: "Solo demostración. No es consejo médico.",
     noticeLabel: "Aviso de demostración",
   },
@@ -186,9 +188,12 @@ export const es: Dictionary = {
   },
   footer: {
     disclaimer:
-      "Proyecto estudiantil independiente para el evento FBLA Introduction to Programming. Goodson Drug Co. no usa, patrocina ni respalda este software. Todos los datos de pacientes, recetas, productos y precios son ficticios.",
+      "Proyecto estudiantil para el evento FBLA Introduction to Programming, creado después de hablar con Goodson Drug Co. sobre lo que necesitan. Es una demostración, no el sistema de pedidos real de Goodson. Los datos de pacientes, recetas, marcas y precios son ficticios.",
     privacy: "Privacidad desde el diseño",
     help: "Centro de ayuda",
     about: "Sobre Goodson",
+    services: "Servicios",
+    relax: "Relajarse",
+    credits: "Créditos de fotos",
   },
 };

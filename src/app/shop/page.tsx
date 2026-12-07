@@ -1,14 +1,17 @@
 import { Search, SearchX } from "lucide-react";
-import Link from "next/link";
 import { Suspense } from "react";
+import { GlassTabs } from "@/components/layout/glass-tabs";
 import { ProductCard } from "@/components/shop/product-card";
 import { SortSelect } from "@/components/shop/sort-select";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { listProducts } from "@/lib/data/catalog";
-import { CATEGORIES, filterAndSortCatalog, parseCatalogQuery } from "@/lib/domain/catalog";
+import {
+  CATEGORIES,
+  filterAndSortCatalog,
+  parseCatalogQuery,
+} from "@/lib/domain/catalog";
 import { fillTemplate } from "@/lib/domain/db-errors";
 import { getDictionary } from "@/lib/i18n/server";
-import { cx } from "@/lib/utils";
 
 export const metadata = { title: "Shop" };
 
@@ -35,19 +38,33 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <div className="wrap flex flex-1 flex-col gap-8 py-10 lg:py-14">
       <header className="flex flex-col gap-3">
         <p className="text-sm font-semibold text-action">{t.shop.title}</p>
-        <h1 className="max-w-2xl text-[2.1rem] leading-tight font-semibold tracking-tight sm:text-[2.6rem]">{t.shop.heading}</h1>
+        <h1 className="max-w-2xl text-[2.1rem] leading-tight font-semibold tracking-tight sm:text-[2.6rem]">
+          {t.shop.heading}
+        </h1>
         <p className="max-w-2xl text-lg text-ink/80">{t.shop.intro}</p>
       </header>
 
       {/* Search: a plain GET form, so it works even before JavaScript loads. */}
-      <form action="/shop" method="get" role="search" className="flex flex-col gap-3 sm:flex-row">
-        {query.category && <input type="hidden" name="category" value={query.category} />}
-        {query.sort !== "featured" && <input type="hidden" name="sort" value={query.sort} />}
+      <form
+        action="/shop"
+        method="get"
+        role="search"
+        className="flex flex-col gap-3 sm:flex-row"
+      >
+        {query.category && (
+          <input type="hidden" name="category" value={query.category} />
+        )}
+        {query.sort !== "featured" && (
+          <input type="hidden" name="sort" value={query.sort} />
+        )}
         <label htmlFor="shop-search" className="sr-only">
           {t.shop.searchLabel}
         </label>
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden="true" />
+          <Search
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
           <input
             id="shop-search"
             name="q"
@@ -63,28 +80,30 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         </button>
       </form>
 
-      <nav aria-label={t.shop.category} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {[null, ...CATEGORIES].map((category) => {
-          const active = query.category === category;
-          return (
-            <Link
-              key={category ?? "all"}
-              href={hrefWith(category)}
-              aria-current={active ? "page" : undefined}
-              className={cx(
-                "inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-pill)] border px-4 text-[0.94rem] font-medium whitespace-nowrap transition-colors",
-                active ? "border-ink bg-ink text-white" : "border-line bg-canvas text-ink hover:border-action hover:text-action",
-              )}
-            >
-              {category ? t.shop.categories[category] : t.shop.allCategories}
-            </Link>
-          );
-        })}
-      </nav>
+      {/* Category filter: the same liquid-glass tabs as the main menu. The
+          lens glides (or can be dragged) to a category; each tab is a link. */}
+      <div className="-mx-2 -my-2 overflow-x-auto px-2 py-3">
+        <Suspense>
+          <GlassTabs
+            label={t.shop.category}
+            queryKey="category"
+            className="w-max"
+            tabs={[null, ...CATEGORIES].map((category) => ({
+              href: hrefWith(category),
+              label: category
+                ? t.shop.categories[category]
+                : t.shop.allCategories,
+              match: category ?? "",
+            }))}
+          />
+        </Suspense>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <p className="text-muted" aria-live="polite">
-          {products.length === 1 ? t.shop.resultsOne : fillTemplate(t.shop.results, [String(products.length)])}
+          {products.length === 1
+            ? t.shop.resultsOne
+            : fillTemplate(t.shop.results, [String(products.length)])}
         </p>
         <Suspense>
           <SortSelect value={query.sort} />

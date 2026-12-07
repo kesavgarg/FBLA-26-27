@@ -1,0 +1,14 @@
+<section id="landing-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">1 · Landing page · code</p><h2 class="title">Send each person to the right place</h2></div>
+<div class="layer"><p class="name">Server first</p><p class="what">The page checks who is signed in before it draws anything.</p></div>
+<div class="layer"><p class="name">One switch</p><p class="what">Each role has exactly one home page.</p></div>
+<div class="layer"><p class="name">Safe default</p><p class="what">Anyone unknown is treated as a customer.</p></div>
+</div>
+<div class="code"><p><span class="cmt">//&#160;src/app/page.tsx:&#160;the&#160;home&#160;page</span><br><span class="kw">const</span>&#160;user&#160;=&#160;<span class="kw">await</span>&#160;getSessionUser();<br><span class="kw">if</span>&#160;(user)&#160;redirect(homePathForRole(user.role));<br><br><span class="cmt">/**&#160;Each&#160;role&#x27;s&#160;home&#160;page&#160;after&#160;signing&#160;in.&#160;*/</span><br><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;homePathForRole(role:&#160;Role):&#160;string&#160;{<br>&#160;&#160;switch&#160;(role)&#160;{<br>&#160;&#160;&#160;&#160;case&#160;&quot;staff&quot;:&#160;&#160;<span class="kw">return</span>&#160;&quot;/staff&quot;;<br>&#160;&#160;&#160;&#160;case&#160;&quot;doctor&quot;:&#160;<span class="kw">return</span>&#160;&quot;/doctor&quot;;<br>&#160;&#160;&#160;&#160;case&#160;&quot;owner&quot;:&#160;&#160;<span class="kw">return</span>&#160;&quot;/owner&quot;;<br>&#160;&#160;&#160;&#160;default:&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span>&#160;&quot;/dashboard&quot;;<br>&#160;&#160;}<br>}</p></div>
+</div>
+<p class="foot">From src/app/page.tsx and src/lib/auth/roles.ts</p>
+<p class="num"></p>
+<aside>KESAV: The home page runs on the server. Before it draws anything, it asks who is signed in. If you are, it redirects you. The switch gives every role exactly one home: pharmacist, doctor, admin, and customers go to the dashboard. The default case means an unexpected role is treated as a customer, the role with the least access.</aside>
+</section>

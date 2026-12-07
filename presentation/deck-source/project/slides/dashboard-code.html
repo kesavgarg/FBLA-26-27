@@ -1,0 +1,14 @@
+<section id="dashboard-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">3 · Dashboard · code</p><h2 class="title">Reading “twice daily” as clock times</h2></div>
+<div class="layer"><p class="name">Plain words in</p><p class="what">Directions are written for people, not computers.</p></div>
+<div class="layer"><p class="name">Patterns</p><p class="what">Every 8 hours, twice a day, at bedtime, once daily…</p></div>
+<div class="layer"><p class="name">No guessing</p><p class="what">If we can’t read it, we say “follow the label”.</p></div>
+</div>
+<div class="code"><p><span class="cmt">/**&#160;Turn&#160;written&#160;directions&#160;into&#160;dose&#160;times.&#160;*/</span><br><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;doseTimesFor(directions:&#160;string)&#160;{<br>&#160;&#160;<span class="kw">const</span>&#160;text&#160;=&#160;directions.toLowerCase();<br>&#160;&#160;<span class="kw">const</span>&#160;every&#160;=&#160;text.match(/every\s+(\d{1,2})\s+hours?/);<br>&#160;&#160;<span class="kw">if</span>&#160;(every)&#160;{<br>&#160;&#160;&#160;&#160;<span class="kw">const</span>&#160;gap&#160;=&#160;Number(every[1]);<br><span class="cmt">&#160;&#160;&#160;&#160;//&#160;Start&#160;at&#160;7&#160;AM,&#160;space&#160;doses&#160;through&#160;the&#160;day</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span>&#160;Array.from({&#160;length:&#160;24&#160;/&#160;gap&#160;},<br>&#160;&#160;&#160;&#160;&#160;&#160;(_,&#160;i)&#160;=&gt;&#160;toClock(7&#160;*&#160;60&#160;+&#160;i&#160;*&#160;gap&#160;*&#160;60));<br>&#160;&#160;}<br>&#160;&#160;<span class="kw">if</span>&#160;(/twice&#160;(a&#160;|per&#160;)?day|twice&#160;daily/.test(text))<br>&#160;&#160;&#160;&#160;<span class="kw">return</span>&#160;[&quot;09:00&quot;,&#160;&quot;21:00&quot;];<br>&#160;&#160;<span class="kw">if</span>&#160;(/bedtime|at&#160;night/.test(text))&#160;<span class="kw">return</span>&#160;[&quot;21:30&quot;];<br>&#160;&#160;<span class="kw">if</span>&#160;(/once&#160;(a&#160;|per&#160;)?day|daily/.test(text))&#160;<span class="kw">return</span>&#160;[&quot;09:00&quot;];<br>&#160;&#160;<span class="kw">return</span>&#160;[];&#160;//&#160;unreadable:&#160;show&#160;&quot;follow&#160;the&#160;label&quot;<br>}</p></div>
+</div>
+<p class="foot">From src/lib/domain/doses.ts (shortened)</p>
+<p class="num"></p>
+<aside>KESAV: Prescriptions say things like &#x27;take one tablet twice daily&#x27;. This function turns those words into clock times. It checks patterns from most specific to least: every N hours, twice a day, bedtime, once a day. If nothing matches it returns an empty list, and the dashboard says follow the label instead of guessing. It is a pure function, so we unit-test every pattern.</aside>
+</section>

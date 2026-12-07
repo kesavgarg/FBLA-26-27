@@ -17,7 +17,7 @@ const OPEN = ["requested", "verified", "preparing", "ready"];
  * database checks again when the button is pressed.
  */
 export default async function StaffRefillsPage() {
-  await requireRole(["staff", "owner"], "/staff/refills");
+  await requireRole(["staff", "doctor", "owner"], "/staff/refills");
   const refills = await listRefillsForStaff();
   const today = storeToday();
   const open = refills.filter((r) => OPEN.includes(r.status));

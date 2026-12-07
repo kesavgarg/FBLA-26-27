@@ -16,7 +16,7 @@ export const metadata = { title: "Staff · Inventory" };
  * runs staff_update_product(), which writes an audit-log entry.
  */
 export default async function InventoryPage() {
-  await requireRole(["staff", "owner"], "/staff/inventory");
+  await requireRole(["staff", "doctor", "owner"], "/staff/inventory");
   const products = await listInventory();
   const alerts = products.filter((p) => p.isActive && getStockStatus(p.quantity, p.lowStockThreshold) !== "in_stock");
 

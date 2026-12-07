@@ -1,0 +1,14 @@
+<section id="calm-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">7 · Relax · code</p><h2 class="title">Where in the breath are we?</h2></div>
+<div class="layer"><p class="name">A pattern</p><p class="what">Steps like inhale 4 s, hold 7 s, exhale 8 s.</p></div>
+<div class="layer"><p class="name">Modulo</p><p class="what">Time wraps around the cycle so it repeats forever.</p></div>
+<div class="layer"><p class="name">A level</p><p class="what">0 → 1 breathing in, 1 → 0 out; every scene reads it.</p></div>
+</div>
+<div class="code"><p><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;breathAt(pattern,&#160;elapsed)&#160;{<br>&#160;&#160;<span class="kw">const</span>&#160;cycle&#160;=&#160;pattern.reduce((sum,&#160;[,&#160;s])&#160;=&gt;&#160;sum&#160;+&#160;s,&#160;0);<br>&#160;&#160;<span class="kw">let</span>&#160;pos&#160;=&#160;elapsed&#160;%&#160;cycle;<br>&#160;&#160;<span class="kw">for</span>&#160;(<span class="kw">const</span>&#160;[phase,&#160;seconds]&#160;<span class="kw">of</span>&#160;pattern)&#160;{<br>&#160;&#160;&#160;&#160;<span class="kw">if</span>&#160;(pos&#160;&lt;&#160;seconds)&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">const</span>&#160;k&#160;=&#160;ease(pos&#160;/&#160;seconds);<br>&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">const</span>&#160;level&#160;=&#160;phase&#160;===&#160;&quot;inhale&quot;&#160;?&#160;k<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;phase&#160;===&#160;&quot;exhale&quot;&#160;?&#160;1&#160;-&#160;k<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;:&#160;heldAfterInhale&#160;?&#160;1&#160;:&#160;0;<br>&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span>&#160;{&#160;phase,&#160;level,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;left:&#160;Math.ceil(seconds&#160;-&#160;pos)&#160;};<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;pos&#160;-=&#160;seconds;<br>&#160;&#160;}<br>}</p></div>
+</div>
+<p class="foot">From src/components/relax/breathing-studio.tsx (shortened)</p>
+<p class="num"></p>
+<aside>SAKETH: Each breathing pattern is a list of steps with seconds. Elapsed time modulo the cycle length tells us where we are in the current breath. We walk the steps until we find the one we&#x27;re in, then return the phase name, the seconds left, and a level from 0 to 1. Every scene reads that same level, so the dandelion, the orb and the waves all breathe with you.</aside>
+</section>

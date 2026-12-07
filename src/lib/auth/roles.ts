@@ -9,12 +9,16 @@ export type Role = (typeof ROLES)[number];
 /**
  * Protected areas of the site and the roles allowed in each.
  * The owner can open every area so they can supervise the business.
+ * Doctors also work in the back office (products, stock, prescriptions),
+ * and the whole team can message each other in /team.
  */
 export const AREA_ACCESS: ReadonlyArray<{ prefix: string; roles: readonly Role[] }> = [
-  { prefix: "/staff", roles: ["staff", "owner"] },
+  { prefix: "/staff", roles: ["staff", "doctor", "owner"] },
   { prefix: "/doctor", roles: ["doctor", "owner"] },
   { prefix: "/owner", roles: ["owner"] },
   { prefix: "/account", roles: ["customer", "staff", "doctor", "owner"] },
+  { prefix: "/dashboard", roles: ["customer", "staff", "doctor", "owner"] },
+  { prefix: "/team", roles: ["staff", "doctor", "owner"] },
 ];
 
 /** Find the protected area a path belongs to, or null for public pages. */
@@ -39,7 +43,7 @@ export function homePathForRole(role: Role): string {
     case "owner":
       return "/owner";
     default:
-      return "/account";
+      return "/dashboard";
   }
 }
 

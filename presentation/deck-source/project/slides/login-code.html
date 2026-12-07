@@ -1,0 +1,14 @@
+<section id="login-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">2 · Sign-in · code</p><h2 class="title">Two locks: the page and the database</h2></div>
+<div class="layer"><p class="name">Passkey sign-in</p><p class="what">The browser asks the fingerprint sensor; we get a session.</p></div>
+<div class="layer"><p class="name">Full reload</p><p class="what">So the server sees the new sign-in cookie right away.</p></div>
+<div class="layer"><p class="name">Row-level security</p><p class="what">Even a bug in our pages can’t show another person’s data.</p></div>
+</div>
+<div class="code"><p><span class="cmt">//&#160;Passkey&#160;sign-in&#160;(src/components/auth/passkey-sign-in.tsx)</span><br><span class="kw">const</span>&#160;supabase&#160;=&#160;getSupabaseBrowserClient();<br><span class="kw">const</span>&#160;{&#160;data,&#160;error&#160;}&#160;=<br>&#160;&#160;<span class="kw">await</span>&#160;supabase.auth.signInWithPasskey();<br><span class="kw">if</span>&#160;(error&#160;||&#160;!data?.session)&#160;throw&#160;error;<br>window.location.assign(&quot;/auth/continue&quot;);<br><br><span class="cmt">--&#160;The&#160;database&#160;itself&#160;checks&#160;every&#160;read&#160;(SQL)</span><br><span class="kw">create</span>&#160;<span class="kw">policy</span>&#160;&quot;profiles:&#160;read&#160;own&quot;&#160;<span class="kw">on</span>&#160;public.profiles<br>&#160;&#160;<span class="kw">for</span>&#160;<span class="kw">select</span>&#160;<span class="kw">to</span>&#160;authenticated<br>&#160;&#160;<span class="kw">using</span>&#160;(id&#160;=&#160;(<span class="kw">select</span>&#160;auth.uid()));</p></div>
+</div>
+<p class="foot">From passkey-sign-in.tsx and supabase/migrations/…_security.sql</p>
+<p class="num"></p>
+<aside>SAKETH: The top half is the passkey button. One call asks the browser for the fingerprint, and we get back a session. The bottom half is SQL: a policy that says you can only read your own profile row. So there are two locks, one in our pages and one in the database itself.</aside>
+</section>

@@ -16,7 +16,7 @@ export const metadata = { title: "Staff · Order" };
 /** One order for the pharmacist: safety check, items, status, messages. */
 export default async function StaffOrderPage({ params }: PageProps<"/staff/orders/[id]">) {
   const { id } = await params;
-  await requireRole(["staff", "owner"], `/staff/orders/${id}`);
+  await requireRole(["staff", "doctor", "owner"], `/staff/orders/${id}`);
   const order = await getOrderForStaff(id);
   if (!order) notFound();
   const conflicts = order.items.filter((item) => item.allergyConflict);

@@ -1,12 +1,14 @@
 import { ArrowRight, ClipboardPlus, Fingerprint, MessageCircleQuestion, Package } from "lucide-react";
 import { HeroWordmark } from "@/components/home/hero-wordmark";
 import { ShopPreview } from "@/components/home/shop-preview";
+import { ServicesGrid } from "@/components/services/services-grid";
 import { LiquidGlass } from "@/components/effects/liquid-glass";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import { homePathForRole } from "@/lib/auth/roles";
 import { getDictionary } from "@/lib/i18n/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 /**
  * Home page.
@@ -17,7 +19,9 @@ import Link from "next/link";
  */
 export default async function HomePage() {
   const [{ t, locale }, user] = await Promise.all([getDictionary(), getSessionUser()]);
-  const primaryHref = user ? homePathForRole(user.role) : "/login";
+  // Signed-in visitors skip the public page and go to their own dashboard.
+  if (user) redirect(homePathForRole(user.role));
+  const primaryHref = "/login";
 
   return (
     <>
@@ -95,6 +99,25 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* 2c. Services (from our call with Goodson) ---------------------- */}
+      <section className="pb-16 lg:pb-24" aria-labelledby="services-title">
+        <div className="wrap flex flex-col gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex max-w-2xl flex-col gap-2">
+              <h2 id="services-title" className="text-[1.9rem] leading-tight font-semibold tracking-tight">
+                {t.services.homeTitle}
+              </h2>
+              <p className="text-lg text-ink/80">{t.services.homeBody}</p>
+            </div>
+            <Link href="/services" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-action hover:underline">
+              {t.services.all}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <ServicesGrid t={t} limit={3} />
         </div>
       </section>
 

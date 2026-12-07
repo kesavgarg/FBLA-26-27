@@ -13,6 +13,8 @@ export const CATEGORIES = [
   "personal_care",
   "health_essentials",
   "gifts",
+  "home_medical",
+  "remedies",
   "prescription",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];

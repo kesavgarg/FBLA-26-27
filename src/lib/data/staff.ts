@@ -200,3 +200,40 @@ export async function listInventory(): Promise<InventoryRow[]> {
     updatedAt: row.inventory?.updated_at ?? null,
   }));
 }
+
+export type TeamPrescriptionRow = {
+  id: string;
+  rxNumber: string;
+  patientName: string;
+  productName: string;
+  prescriberName: string | null;
+  directions: string;
+  refillsRemaining: number;
+  status: string;
+  writtenOn: string;
+  expiresOn: string;
+};
+
+/** Every prescription, newest first (staff, doctors and owners; RLS checks the role). */
+export async function listAllPrescriptions(): Promise<TeamPrescriptionRow[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("prescriptions")
+    .select(
+      "id, rx_number, directions, refills_remaining, status, written_on, expires_on, products(name), patient:profiles!prescriptions_patient_id_fkey(full_name), prescriber:profiles!prescriptions_prescriber_id_fkey(full_name)",
+    )
+    .order("written_on", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    rxNumber: row.rx_number,
+    patientName: row.patient?.full_name ?? "—",
+    productName: row.products?.name ?? "—",
+    prescriberName: row.prescriber?.full_name ?? null,
+    directions: row.directions,
+    refillsRemaining: row.refills_remaining,
+    status: row.status,
+    writtenOn: row.written_on,
+    expiresOn: row.expires_on,
+  }));
+}

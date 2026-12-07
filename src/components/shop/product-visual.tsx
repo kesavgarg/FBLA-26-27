@@ -1,8 +1,13 @@
 import type { Category } from "@/lib/domain/catalog";
+import { productPhoto } from "@/lib/product-photos";
 import { cx } from "@/lib/utils";
 
 /**
- * Drawn package illustration for a product (no stock photos needed).
+ * Product picture. Catalog items show a real photo (free-licensed, credited
+ * on /credits). Anything without a photo yet, such as a product the team
+ * just added, falls back to a drawn package illustration.
+ *
+ * Drawn package illustration (fallback):
  * The package shape follows the category — a bottle for tablets, a box for
  * cold medicine, a tube for creams, a case for kits — in the brand palette.
  * Each product gets one of four tints, picked from its slug, so the grid
@@ -106,6 +111,22 @@ export function ProductVisual({
   label: string;
   className?: string;
 }) {
+  const photo = productPhoto(slug);
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- small local WebP files, already sized 800×700
+      <img
+        src={photo}
+        alt={label}
+        width={800}
+        height={700}
+        loading="lazy"
+        decoding="async"
+        className={cx("block aspect-[8/7] h-auto w-full object-cover", className)}
+      />
+    );
+  }
+
   const c = tintFor(slug);
   const shape = (() => {
     switch (category) {

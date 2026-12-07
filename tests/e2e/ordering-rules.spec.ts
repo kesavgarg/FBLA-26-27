@@ -16,7 +16,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 async function signIn(email: string): Promise<SupabaseClient> {
   const client = createClient(url, anonKey, { auth: { persistSession: false } });
-  const { error } = await client.auth.signInWithPassword({ email, password: demoPassword() });
+  const { error } = await client.auth.signInWithPassword({ email, password: demoPassword(email) });
   expect(error).toBeNull();
   return client;
 }

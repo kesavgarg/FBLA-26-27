@@ -28,6 +28,8 @@ export const enShop = {
       personal_care: "Personal Care",
       health_essentials: "Health Essentials",
       gifts: "Gifts",
+      home_medical: "Home Medical",
+      remedies: "Old-Time Remedies",
       prescription: "Prescriptions",
     },
     inStock: "In stock",

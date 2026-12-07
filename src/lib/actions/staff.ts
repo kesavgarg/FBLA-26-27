@@ -13,7 +13,7 @@ import { ORDER_STATUSES } from "@/lib/domain/orders";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { field, type ActionResult } from "./result";
 
-const STAFF = ["staff", "owner"] as const;
+const STAFF = ["staff", "doctor", "owner"] as const;
 
 const MESSAGES: Record<string, string> = {
   NOT_ALLOWED: "Only pharmacy staff can do this.",

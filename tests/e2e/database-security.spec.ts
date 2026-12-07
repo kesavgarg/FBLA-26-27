@@ -12,7 +12,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 async function signedInClient(email: string) {
   const client = createClient(url, anonKey, { auth: { persistSession: false } });
-  const { data, error } = await client.auth.signInWithPassword({ email, password: demoPassword() });
+  const { data, error } = await client.auth.signInWithPassword({ email, password: demoPassword(email) });
   expect(error).toBeNull();
   return { client, userId: data.user!.id };
 }

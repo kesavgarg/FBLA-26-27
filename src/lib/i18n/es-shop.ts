@@ -26,6 +26,8 @@ export const esShop: typeof enShop = {
       personal_care: "Cuidado personal",
       health_essentials: "Artículos de salud",
       gifts: "Regalos",
+      home_medical: "Equipo médico",
+      remedies: "Remedios tradicionales",
       prescription: "Recetas",
     },
     inStock: "Disponible",

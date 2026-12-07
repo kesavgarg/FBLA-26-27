@@ -160,6 +160,10 @@ export function AccessibilityMenu({ initial }: { initial: DisplayPrefs }) {
               </span>
             </button>
           ))}
+          {/* On phones the language switch lives here (the header has no room). */}
+          <div className="mt-1 border-t border-line px-1 pt-3 pb-1 md:hidden">
+            <LanguageSwitch />
+          </div>
         </div>
       )}
     </div>

@@ -1,0 +1,14 @@
+<section id="order-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">4 · Ordering · code</p><h2 class="title">Catching allergies by drug class</h2></div>
+<div class="layer"><p class="name">Two tags</p><p class="what">The ingredient itself and its class (ibuprofen → NSAID).</p></div>
+<div class="layer"><p class="name">One pass</p><p class="what">Compare each allergy against both tags.</p></div>
+<div class="layer"><p class="name">Answer</p><p class="what">The allergy that matched, or null if it’s safe.</p></div>
+</div>
+<div class="code"><p><span class="cmt">/**&#160;An&#160;ingredient&#160;plus&#160;its&#160;class,&#160;for&#160;matching.&#160;*/</span><br><span class="kw">function</span>&#160;tagsFor(ingredient:&#160;string):&#160;string[]&#160;{<br>&#160;&#160;<span class="kw">const</span>&#160;name&#160;=&#160;ingredient.trim().toLowerCase();<br>&#160;&#160;<span class="kw">const</span>&#160;drugClass&#160;=&#160;INGREDIENT_CLASS[name];<br>&#160;&#160;<span class="kw">return</span>&#160;drugClass&#160;?&#160;[name,&#160;drugClass]&#160;:&#160;[name];<br>}<br><br><span class="cmt">/**&#160;Does&#160;any&#160;allergy&#160;match,&#160;directly&#160;or&#160;by&#160;class?&#160;*/</span><br><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;findAllergyConflict(<br>&#160;&#160;ingredient:&#160;string&#160;|&#160;null,&#160;allergies:&#160;string[])&#160;{<br>&#160;&#160;<span class="kw">if</span>&#160;(!ingredient)&#160;<span class="kw">return</span>&#160;null;<br>&#160;&#160;<span class="kw">const</span>&#160;tags&#160;=&#160;tagsFor(ingredient);<br>&#160;&#160;<span class="kw">return</span>&#160;allergies.find((a)&#160;=&gt;<br>&#160;&#160;&#160;&#160;tags.includes(a.trim().toLowerCase()))&#160;??&#160;null;<br>}</p></div>
+</div>
+<p class="foot">From src/lib/domain/safety.ts</p>
+<p class="num"></p>
+<aside>SAKETH: Someone allergic to NSAIDs shouldn&#x27;t buy ibuprofen even though the word NSAID isn&#x27;t on the box. tagsFor gives each ingredient two tags: its own name and its drug class. Then findAllergyConflict checks each allergy against both. It returns the allergy that matched, so the page can say exactly why it&#x27;s blocked.</aside>
+</section>

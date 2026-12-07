@@ -27,10 +27,16 @@ describe("canAccessPath — role-based areas", () => {
     expect(canAccessPath("staff", "/owner")).toBe(false);
   });
 
-  it("keeps the doctor out of staff and owner pages", () => {
+  it("lets the doctor into the back office and team chat, but not owner pages", () => {
     expect(canAccessPath("doctor", "/doctor/consults")).toBe(true);
-    expect(canAccessPath("doctor", "/staff")).toBe(false);
+    expect(canAccessPath("doctor", "/staff/inventory")).toBe(true);
+    expect(canAccessPath("doctor", "/team")).toBe(true);
     expect(canAccessPath("doctor", "/owner")).toBe(false);
+  });
+
+  it("keeps customers out of team chat", () => {
+    expect(canAccessPath("customer", "/team")).toBe(false);
+    expect(canAccessPath("customer", "/dashboard")).toBe(true);
   });
 
   it("lets the owner supervise every area", () => {
@@ -47,7 +53,7 @@ describe("canAccessPath — role-based areas", () => {
 
 describe("homePathForRole", () => {
   it("sends each role to its own workspace", () => {
-    expect(homePathForRole("customer")).toBe("/account");
+    expect(homePathForRole("customer")).toBe("/dashboard");
     expect(homePathForRole("staff")).toBe("/staff");
     expect(homePathForRole("doctor")).toBe("/doctor");
     expect(homePathForRole("owner")).toBe("/owner");

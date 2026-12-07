@@ -1,0 +1,14 @@
+<section id="survey-code" class="tint">
+<div class="split" style="align-items:flex-start">
+<div class="col" style="gap:0">
+<div class="head" style="margin-bottom:24px"><p class="eyebrow">8 · Symptom check · code</p><h2 class="title">Turning answers into a mood</h2></div>
+<div class="layer"><p class="name">Red flags win</p><p class="what">Any emergency answer is always “alarm”.</p></div>
+<div class="layer"><p class="name">Then the pain score</p><p class="what">0–10 grouped into four moods.</p></div>
+<div class="layer"><p class="name">Fever nudges</p><p class="what">100.4 °F or more makes it one step worse.</p></div>
+</div>
+<div class="code"><p><span class="kw">export</span>&#160;<span class="kw">function</span>&#160;moodFor({&#160;step,&#160;symptoms,&#160;redFlags,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;severity,&#160;temperature&#160;})&#160;{<br>&#160;&#160;<span class="kw">if</span>&#160;(redFlags&#160;&gt;&#160;0)&#160;<span class="kw">return</span>&#160;&quot;alarm&quot;;<br>&#160;&#160;<span class="kw">let</span>&#160;level&#160;=&#160;step&#160;&gt;=&#160;1<br>&#160;&#160;&#160;&#160;?&#160;severity&#160;&lt;=&#160;2&#160;?&#160;0&#160;:&#160;severity&#160;&lt;=&#160;4&#160;?&#160;1<br>&#160;&#160;&#160;&#160;&#160;&#160;:&#160;severity&#160;&lt;=&#160;6&#160;?&#160;2&#160;:&#160;3<br>&#160;&#160;&#160;&#160;:&#160;symptoms&#160;===&#160;0&#160;?&#160;0&#160;:&#160;symptoms&#160;&lt;=&#160;2&#160;?&#160;1&#160;:&#160;2;<br>&#160;&#160;<span class="kw">if</span>&#160;(Number(temperature)&#160;&gt;=&#160;100.4)&#160;level&#160;+=&#160;1;<br>&#160;&#160;<span class="kw">return</span>&#160;SCALE[Math.min(3,&#160;level)];<br>}<br><span class="cmt">//&#160;SCALE&#160;=&#160;great,&#160;okay,&#160;meh,&#160;unwell,&#160;alarm</span></p></div>
+</div>
+<p class="foot">From src/components/health/goody.tsx</p>
+<p class="num"></p>
+<aside>SAKETH: Goody&#x27;s mood comes from one small function. Red flags always win: that&#x27;s alarm. Otherwise, before the pain question we use how many symptoms you ticked; after it we group the 0-to-10 pain score. A fever nudges it one step worse. The face then morphs smoothly toward that mood.</aside>
+</section>

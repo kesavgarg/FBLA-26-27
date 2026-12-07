@@ -28,7 +28,7 @@ function parseFilters(params: Record<string, string | string[] | undefined>): Or
 
 /** Order queue: open orders oldest first, with filters and search. */
 export default async function StaffOrdersPage({ searchParams }: PageProps<"/staff">) {
-  const user = await requireRole(["staff", "owner"], "/staff");
+  const user = await requireRole(["staff", "doctor", "owner"], "/staff");
   const filters = parseFilters(await searchParams);
   const [orders, refills, inventory] = await Promise.all([listOrdersForStaff(filters), listRefillsForStaff(), listInventory()]);
   const openRefills = refills.filter((r) => ["requested", "verified", "preparing", "ready"].includes(r.status)).length;
