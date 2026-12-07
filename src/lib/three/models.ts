@@ -430,6 +430,139 @@ export function makeBottle(
   return { group, cap, mouthY: 2.44, height: 3.0 };
 }
 
+export type HeroBottle = Bottle & {
+  /** Pills seen through the plastic; the home page hides them as the bottle empties. */
+  fill: THREE.InstancedMesh;
+};
+
+/**
+ * The home-page bottle: translucent cobalt plastic with real thickness,
+ * threaded neck, pills visible inside, a paper label and a white ribbed cap.
+ */
+export function makeHeroBottle(label: LabelSpec, opts: { scale?: number } = {}): HeroBottle {
+  const group = new THREE.Group();
+  const outer: [number, number][] = [
+    [0, 0],
+    [0.6, 0],
+    ...arc(0.6, 0.16, 0.16, -Math.PI / 2, 0, 8),
+    [0.76, 1.85],
+    ...arc(0.76 - 0.3, 1.85, 0.3, 0, Math.PI / 2 - 0.45, 12),
+    [0.5, 2.27],
+    [0.48, 2.3],
+    [0.5, 2.34],
+    [0.48, 2.37],
+    [0.5, 2.4],
+    [0.52, 2.43],
+    [0.5, 2.46],
+  ];
+  // the inner wall gives the plastic visible thickness
+  const inner: [number, number][] = outer.map(([r, y]) => [Math.max(0, r - 0.045), y]);
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: "#2f86c4",
+    transmission: 0.92,
+    thickness: 0.55,
+    ior: 1.5,
+    roughness: 0.07,
+    attenuationColor: new THREE.Color("#0f4a7c"),
+    attenuationDistance: 0.9,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 1.4,
+    specularIntensity: 1,
+  });
+  const shell = new THREE.Mesh(lathe(outer), glass);
+  shell.castShadow = true;
+  group.add(shell);
+  const liner = new THREE.Mesh(
+    lathe(inner.slice().reverse()),
+    new THREE.MeshPhysicalMaterial({
+      color: "#1a5f9a",
+      transparent: true,
+      opacity: 0.35,
+      roughness: 0.2,
+      side: THREE.BackSide,
+      depthWrite: false,
+    }),
+  );
+  group.add(liner);
+
+  // pills piled inside, seen through the plastic
+  const fillCount = 70;
+  const fill = new THREE.InstancedMesh(
+    new THREE.CapsuleGeometry(0.075, 0.19, 6, 12),
+    new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.3, clearcoat: 0.8 }),
+    fillCount,
+  );
+  const tmp = new THREE.Object3D();
+  const col = new THREE.Color();
+  const palette = [PALETTE.white, "#f2a93b", "#f07f6c", PALETTE.baby, "#f7fafc"];
+  let seed = 11;
+  const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < fillCount; i++) {
+    const a = r() * Math.PI * 2;
+    const rad = Math.sqrt(r()) * 0.58;
+    tmp.position.set(Math.cos(a) * rad, 0.2 + r() * 1.5, Math.sin(a) * rad);
+    tmp.rotation.set(r() * 3, r() * 3, r() * 3);
+    tmp.scale.setScalar(1.25);
+    tmp.updateMatrix();
+    fill.setMatrixAt(i, tmp.matrix);
+    col.set(palette[i % palette.length]);
+    fill.setColorAt(i, col);
+  }
+  group.add(fill);
+
+  // paper label
+  const arcLength = Math.PI * 1.6;
+  const radius = 0.785;
+  const height = 1.2;
+  const labelMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, height, 128, 1, true, -arcLength / 2, arcLength),
+    new THREE.MeshPhysicalMaterial({
+      map: labelTexture(label, (radius * arcLength) / height, 0.4),
+      roughness: 0.5,
+      clearcoat: 0.35,
+      side: THREE.FrontSide,
+    }),
+  );
+  labelMesh.position.y = 0.95;
+  group.add(labelMesh);
+
+  // white ribbed child-safe cap
+  const cap = new THREE.Group();
+  const capBody = new THREE.Mesh(
+    lathe([
+      [0, 0],
+      [0.62, 0],
+      [0.64, 0.03],
+      [0.64, 0.52],
+      ...arc(0.58, 0.52, 0.06, 0, Math.PI / 2, 5),
+      [0, 0.58],
+    ]),
+    new THREE.MeshPhysicalMaterial({
+      color: "#f4f8fb",
+      roughness: 0.38,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.25,
+      bumpMap: ribbedBump(64),
+      bumpScale: 1.4,
+    }),
+  );
+  capBody.castShadow = true;
+  cap.add(capBody);
+  const seal = new THREE.Mesh(
+    new THREE.RingGeometry(0.2, 0.25, 48, 1, 0, Math.PI * 1.5),
+    new THREE.MeshBasicMaterial({ color: PALETTE.action ?? "#1f6fa8", side: THREE.DoubleSide }),
+  );
+  seal.rotation.x = -Math.PI / 2;
+  seal.position.y = 0.582;
+  cap.add(seal);
+  cap.position.y = 2.44;
+  group.add(cap);
+
+  if (opts.scale) group.scale.setScalar(opts.scale);
+  return { group, cap, mouthY: 2.46, height: 3.0, fill };
+}
+
 /** Tall syrup bottle with a dosing cup on top. */
 export function makeSyrup(label: LabelSpec): THREE.Group {
   const group = new THREE.Group();

@@ -17,7 +17,7 @@ import {
   PALETTE,
   PILL_COLORS,
   disposeObject,
-  makeBottle,
+  makeHeroBottle,
   pillGeometry,
   studioEnvironment,
   type LabelSpec,
@@ -64,15 +64,6 @@ type PillSet = {
   scale: Float32Array;
 };
 
-const COLOR_WEIGHTS: [keyof typeof PILL_COLORS, number][] = [
-  ["blue", 0.2],
-  ["baby", 0.22],
-  ["white", 0.18],
-  ["amber", 0.16],
-  ["coral", 0.12],
-  ["navy", 0.12],
-];
-
 export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): HeroScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -102,7 +93,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
   scene.add(rig);
 
   // the bottle
-  const bottle = makeBottle(label, { scale: 1.25 });
+  const bottle = makeHeroBottle(label, { scale: 1.25 });
   rig.add(bottle.group);
 
   // a soft pool of light under the bottle
@@ -126,14 +117,16 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
 
   // pills: three instanced meshes (capsules, tablets, softgels), tinted per instance
   const rand = rng(7);
-  const pickColor = () => {
-    let r = rand();
-    for (const [key2, w] of COLOR_WEIGHTS) {
-      if ((r -= w) <= 0) return key2;
-    }
-    return "baby" as const;
-  };
-  const makeSet = (kind: PillKind, count: number, sizeBase: number): PillSet => {
+  // The pills leave the bottle in a pattern: six colored spiral arms that
+  // widen into a funnel, each arm one color. Pill k of an arm sits at
+  // t = k / ARM_PILLS along the arm, and leaves in that order, so the stream
+  // draws the spiral as it pours.
+  const ARMS = 6;
+  const ARM_PILLS = 40;
+  const ARM_COLORS = ["blue", "baby", "white", "amber", "coral", "navy"] as const;
+  const KINDS: PillKind[] = ["capsule", "tablet", "softgel"];
+  const makeSet = (kind: PillKind, arms: number[]): PillSet => {
+    const count = arms.length * ARM_PILLS;
     const mat = new THREE.MeshPhysicalMaterial({
       color: "#ffffff",
       roughness: kind === "softgel" ? 0.14 : 0.28,
@@ -147,25 +140,28 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
     const f = () => new Float32Array(count);
     const set: PillSet = { mesh, start: f(), dur: f(), angle: f(), turns: f(), reach: f(), rise: f(), orbit: f(), spin: f(), phase: f(), scale: f() };
     const color = new THREE.Color();
-    for (let i = 0; i < count; i++) {
-      set.start[i] = 0.3 + rand() * 0.28;
-      set.dur[i] = 0.2 + rand() * 0.16;
-      set.angle[i] = rand() * Math.PI * 2;
-      set.turns[i] = Math.PI * 2 * (1.1 + rand() * 1.6);
-      set.reach[i] = 1.1 + rand() * 2.9;
-      set.rise[i] = 0.4 + rand() * 4.4;
-      set.orbit[i] = (rand() < 0.5 ? 1 : -1) * (3 + rand() * 7);
-      set.spin[i] = 4 + rand() * 12;
-      set.phase[i] = rand() * Math.PI * 2;
-      set.scale[i] = sizeBase * (0.9 + rand() * 0.5);
-      color.set(PILL_COLORS[pickColor()]);
-      mesh.setColorAt(i, color);
+    let i = 0;
+    for (const arm of arms) {
+      for (let k = 0; k < ARM_PILLS; k++, i++) {
+        const t = k / (ARM_PILLS - 1);
+        set.phase[i] = t;
+        set.start[i] = 0.3 + t * 0.26;
+        set.dur[i] = 0.2;
+        set.angle[i] = (arm / ARMS) * Math.PI * 2;
+        set.turns[i] = Math.PI * 2 * 1.7 * t;
+        set.reach[i] = 0.5 + t * 2.5;
+        set.rise[i] = 0.3 + t * 3.7;
+        set.spin[i] = arm % 2 ? 1 : -1;
+        set.scale[i] = 1.5;
+        color.set(PILL_COLORS[ARM_COLORS[arm]]);
+        mesh.setColorAt(i, color);
+      }
     }
     mesh.instanceColor!.needsUpdate = true;
     rig.add(mesh);
     return set;
   };
-  const sets = [makeSet("capsule", 90, 1.55), makeSet("tablet", 100, 1.5), makeSet("softgel", 50, 1.5)];
+  const sets = KINDS.map((kind, j) => makeSet(kind, [j, j + 3]));
 
   // fine dust that drifts through the light
   const dustCount = 160;
@@ -201,20 +197,20 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
   function layout(p: number, time: number) {
     const wide = aspect > 1.15;
     const shift = smooth(0.34, 0.56, p);
-    rig.position.x = wide ? lerp(1.5, 3.3, shift) : 0;
+    rig.position.x = wide ? lerp(2.5, 2.9, shift) : 0;
     rig.position.y = 0;
 
     // camera orbits slowly and pulls back to take in the swirl
-    const az = lerp(-0.2, 0.55, smooth(0, 1, p));
+    const az = lerp(-0.15, 0.2, smooth(0, 1, p));
     const elev = lerp(2.2, 3.4, smooth(0.1, 0.7, p));
-    const dist = lerp(10.2, 15.2, smooth(0.16, 0.7, p)) * (wide ? 1 : lerp(1.45, 1.7, smooth(0.2, 0.6, p)));
-    camera.position.set(Math.sin(az) * dist + rig.position.x, elev, Math.cos(az) * dist);
-    lookAt.set(rig.position.x, lerp(1.6, 3.4, smooth(0.2, 0.6, p)) - (wide ? 0 : 1.9), 0);
+    const dist = lerp(10.2, 17, smooth(0.16, 0.7, p)) * (wide ? 1 : lerp(1.45, 1.7, smooth(0.2, 0.6, p)));
+    camera.position.set(Math.sin(az) * dist, elev, Math.cos(az) * dist);
+    lookAt.set(0, lerp(1.6, 3.1, smooth(0.2, 0.6, p)) - (wide ? 0 : 1.9), 0);
     camera.lookAt(lookAt);
 
     // bottle: turn, tip toward the camera, uncap
     const tip = smooth(0.14, 0.34, p);
-    bottle.group.rotation.set(-0.34 * tip, -0.45 + p * 2.3, 0.05 * Math.sin(time * 0.7));
+    bottle.group.rotation.set(-0.34 * tip, -0.4 + p * 0.55, 0.05 * Math.sin(time * 0.7));
     bottle.group.position.y = 0.04 + Math.sin(time * 0.9) * 0.04 + 0.25 * tip;
 
     const lift = smooth(0.16, 0.34, p);
@@ -225,6 +221,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
     bottle.cap.scale.setScalar(Math.max(0.0001, capScale));
     bottle.cap.visible = capScale > 0.01;
 
+    bottle.fill.scale.setScalar(1 - smooth(0.34, 0.6, p) * 0.999);
     pool.scale.setScalar(lerp(1, 1.5, smooth(0.3, 0.7, p)));
     (pool.material as THREE.MeshBasicMaterial).opacity = lerp(0.9, 0.5, smooth(0.5, 1, p));
   }
@@ -250,14 +247,13 @@ export function createHeroScene(canvas: HTMLCanvasElement, label: LabelSpec): He
         }
         emerging += s < 1 ? 1 : 0;
         const e = easeOut(s);
-        const post = Math.max(0, p - (set.start[i] + set.dur[i]));
-        const theta = set.angle[i] + e * set.turns[i] + post * set.orbit[i] + time * 0.1 * Math.sign(set.orbit[i]);
-        const reach = set.reach[i] * (1 + 0.35 * settle);
-        const r = 0.12 + (reach - 0.12) * Math.pow(e, 0.65);
-        const rise = lerp(set.rise[i], set.rise[i] * 0.55 + 0.6, settle);
-        const y = mouth.y + e * rise + Math.sin(time * 1.2 + set.phase[i]) * 0.07 * e;
-        dummy.position.set(mouth.x + Math.cos(theta) * r, y, mouth.z + Math.sin(theta) * r * 0.75);
-        dummy.rotation.set(set.spin[i] * 0.2 * p + set.phase[i], set.spin[i] * p * 0.7 + time * 0.3, set.phase[i] * 0.5 + e * 3);
+        const t = set.phase[i];
+        const theta = set.angle[i] + set.turns[i] * e + settle * 1.4 + time * 0.12;
+        const r = 0.1 + set.reach[i] * Math.pow(e, 0.6) * (1 + 0.25 * settle);
+        const y = mouth.y + set.rise[i] * e * (1 - 0.3 * settle) + Math.sin(time * 1.1 + t * 9) * 0.05 * e;
+        dummy.position.set(mouth.x + Math.cos(theta) * r, y, mouth.z + Math.sin(theta) * r * 0.8);
+        // lie along the spiral: capsules point along the direction of travel
+        dummy.rotation.set(0.5 + t * 1.2, -theta + Math.PI / 2, (0.9 + e * 2.2) * set.spin[i]);
         dummy.scale.setScalar(set.scale[i] * smooth(0, 0.12, s));
         dummy.updateMatrix();
         set.mesh.setMatrixAt(i, dummy.matrix);

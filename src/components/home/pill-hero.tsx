@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { HeroWordmark } from "@/components/home/hero-wordmark";
 import { useReducedMotionRef } from "@/components/effects/use-reduced-motion";
 import { buttonClasses } from "@/components/ui/button";
 import type { HeroScene } from "@/lib/three/hero-scene";
@@ -141,22 +142,20 @@ export function PillHero({ copy }: { copy: PillHeroCopy }) {
                 "radial-gradient(60% 55% at 62% 55%, rgba(31,111,168,0.55), rgba(11,30,48,0) 70%), radial-gradient(40% 40% at 20% 90%, rgba(169,216,245,0.12), rgba(11,30,48,0) 70%)",
             }}
           />
-          <div
-            ref={wordmark}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[14svh] select-none text-center font-serif text-[clamp(5rem,22vw,20rem)] leading-none font-semibold tracking-tight text-white/90"
-          >
-            Goodson
+          <div ref={wordmark} className="absolute inset-x-0 top-[12svh] lg:top-[16svh]">
+            <div className="wrap">
+              <HeroWordmark />
+            </div>
           </div>
 
           {!failed && (
-            <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+            <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
           )}
 
           {/* layer 0: promise */}
           <div data-layer="0" className="absolute inset-x-0 bottom-0 wrap bg-gradient-to-t from-[#0B1E30] via-[#0B1E30]/85 to-transparent pt-16 pb-28 sm:bg-none sm:pt-0 sm:pb-14">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-md lg:max-w-sm xl:max-w-md">
+              <div className="max-w-md">
                 <p className="text-sm font-semibold tracking-[0.18em] text-sky-300 uppercase">{copy.since}</p>
                 <h1 className="mt-3 text-[2rem] leading-[1.08] font-semibold tracking-tight sm:text-4xl xl:text-5xl">{copy.title}</h1>
                 <p className="mt-3 hidden text-lg text-sky-100/85 sm:block">{copy.body}</p>
