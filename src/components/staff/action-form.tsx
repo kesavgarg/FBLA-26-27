@@ -1,6 +1,11 @@
 "use client";
 
-import { startTransition, useActionState, type FormEvent, type ReactNode } from "react";
+import {
+  startTransition,
+  useActionState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { Alert } from "@/components/ui/alert";
 import type { ActionResult } from "@/lib/actions/result";
 import { IDLE_RESULT } from "@/lib/actions/idle";
@@ -29,7 +34,8 @@ export function ActionForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const submitter = (event.nativeEvent as SubmitEvent)
+      .submitter as HTMLButtonElement | null;
     if (submitter?.name) formData.set(submitter.name, submitter.value);
     startTransition(() => dispatch(formData));
   }
@@ -41,8 +47,12 @@ export function ActionForm({
       ))}
       {children(state, pending)}
       <div aria-live="polite" className="empty:hidden">
-        {state.status === "success" && state.message && <Alert tone="success">{state.message}</Alert>}
-        {state.status === "error" && state.message && <Alert tone="danger">{state.message}</Alert>}
+        {state.status === "success" && state.message && (
+          <Alert tone="success">{state.message}</Alert>
+        )}
+        {state.status === "error" && state.message && (
+          <Alert tone="danger">{state.message}</Alert>
+        )}
       </div>
     </form>
   );

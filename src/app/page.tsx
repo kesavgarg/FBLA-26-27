@@ -1,9 +1,9 @@
 import { ArrowRight, ClipboardPlus, Fingerprint, MessageCircleQuestion, Package } from "lucide-react";
-import { HeroWordmark } from "@/components/home/hero-wordmark";
+import { PillHero } from "@/components/home/pill-hero";
 import { ShopPreview } from "@/components/home/shop-preview";
 import { ServicesGrid } from "@/components/services/services-grid";
 import { LiquidGlass } from "@/components/effects/liquid-glass";
-import { ButtonLink, buttonClasses } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import { homePathForRole } from "@/lib/auth/roles";
 import { getDictionary } from "@/lib/i18n/server";
@@ -21,51 +21,37 @@ export default async function HomePage() {
   const [{ t, locale }, user] = await Promise.all([getDictionary(), getSessionUser()]);
   // Signed-in visitors skip the public page and go to their own dashboard.
   if (user) redirect(homePathForRole(user.role));
-  const primaryHref = "/login";
 
   return (
     <>
-      {/* 1. Hero ------------------------------------------------------- */}
-      <section className="relative overflow-hidden bg-[#0B1E30] text-white" aria-labelledby="hero-title">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 pt-10 text-[0.94rem] text-sky-100/80 lg:pt-14">
-          <p className="font-medium text-sky-300">{t.brand.since}</p>
-          <p>{t.home.heroNote}</p>
-        </div>
-
-        <HeroWordmark />
-
-        <div className="wrap grid gap-10 pb-14 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-20">
-          <div className="flex flex-col gap-5">
-            <h1 id="hero-title" className="max-w-2xl text-[2.3rem] leading-[1.08] font-semibold tracking-tight sm:text-[3.2rem]">
-              {t.home.heroTitle}
-            </h1>
-            <p className="max-w-xl text-lg text-sky-100/85 sm:text-xl">{t.home.heroBody}</p>
-          </div>
-          <div className="flex flex-col gap-6 lg:items-end">
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={primaryHref}
-                className={buttonClasses("bright", "lg")}
-              >
-                {user ? <ArrowRight className="size-5" aria-hidden="true" /> : <Fingerprint className="size-5" aria-hidden="true" />}
-                {user ? t.nav.account : t.nav.signIn}
-              </Link>
-              {!user && (
-                <Link
-                  href="/register"
-                  className={buttonClasses("outline", "lg")}
-                >
-                  {t.auth.createAccount}
-                </Link>
-              )}
-            </div>
-            <p className="font-serif text-xl text-sky-100 lg:text-right">
-              “{t.brand.motto}”
-              {t.brand.mottoNote && <span className="block text-base text-sky-100/70">{t.brand.mottoNote}</span>}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero: a 3D pill bottle that opens as you scroll ------------- */}
+      <PillHero
+        copy={{
+          since: t.brand.since,
+          note: t.home.heroNote,
+          title: t.home.heroTitle,
+          body: t.home.heroBody,
+          motto: t.brand.motto,
+          signIn: t.nav.signIn,
+          createAccount: t.auth.createAccount,
+          shop: t.nav.shop,
+          scroll: t.hero.scroll,
+          skip: t.hero.skip,
+          openTitle: t.hero.openTitle,
+          openBody: t.hero.openBody,
+          swirlTitle: t.hero.swirlTitle,
+          swirlBody: t.hero.swirlBody,
+          canvasNote: t.hero.canvasNote,
+          chips: [
+            { key: "pain", label: t.hero.chips.pain, href: "/shop?category=pain_relief", color: "#1f6fa8" },
+            { key: "cold", label: t.hero.chips.cold, href: "/shop?category=cold_flu", color: "#a9d8f5" },
+            { key: "vitamins", label: t.hero.chips.vitamins, href: "/shop?category=vitamins", color: "#f2a93b" },
+            { key: "firstAid", label: t.hero.chips.firstAid, href: "/shop?category=first_aid", color: "#f07f6c" },
+            { key: "rx", label: t.hero.chips.rx, href: "/shop?category=prescription", color: "#f7fafc" },
+            { key: "care", label: t.hero.chips.care, href: "/shop?category=personal_care", color: "#2a4a68" },
+          ],
+        }}
+      />
 
       {/* 2. Shop ---------------------------------------------------------- */}
       <ShopPreview t={t} locale={locale} />

@@ -3,7 +3,7 @@ export const enPartner = {
   tabs: {
     label: "Main sections",
     home: "Home",
-    today: "Today",
+    today: "Dashboard",
     shop: "Shop",
     relax: "Relax",
     services: "Services",
@@ -199,10 +199,23 @@ export const enPartner = {
     signOut: "Sign out",
   },
   credits: {
-    title: "Photo credits",
-    subtitle: "Until Goodson sends photos of its own shelves, product photos are either AI studio shots we made for this project (labels show our made-up house brands) or free-licensed images from Wikimedia Commons. Each is credited below.",
-    by: "Photo: {0}",
-    license: "License",
-    source: "Source",
+    title: "Image credits",
+    subtitle: "Until Goodson sends photos of its own shelves, every product picture on this site is a 3D studio render we made for this project. The packaging and labels show our made-up house brands, so no real product, brand or photographer is pictured.",
+    madeWith: "Made with",
+    tools: [
+      { name: "three.js", note: "3D rendering library, MIT license" },
+      { name: "Inter and Fraunces", note: "Typefaces on the labels, SIL Open Font License" },
+    ],
+    note: "Brand names other than Goodson are fictional. Prices, ingredients and counts are for the demo only.",
+  },
+  hero: {
+    scroll: "Scroll to open",
+    skip: "Skip the intro",
+    openTitle: "Open to what you need",
+    openBody: "Prescriptions, everyday medicine and the little things, from the pharmacy Cumming has trusted since 1959.",
+    swirlTitle: "Everything for your health, in one swirl",
+    swirlBody: "Every color is a part of the store. Pick one and start shopping.",
+    chips: { pain: "Pain relief", cold: "Cold & flu", vitamins: "Vitamins", firstAid: "First aid", rx: "Prescriptions", care: "Everyday care" },
+    canvasNote: "A pill bottle opens and colorful pills swirl out.",
   },
 };

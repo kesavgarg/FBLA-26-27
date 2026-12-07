@@ -31,7 +31,7 @@ export async function ShopPreview({ t, locale }: { t: Dictionary; locale: Locale
     .slice(0, 4);
 
   return (
-    <section className="py-16 lg:py-24" aria-labelledby="shop-title">
+    <section id="shop" className="scroll-mt-4 py-16 lg:py-24" aria-labelledby="shop-title">
       <div className="wrap flex flex-col gap-12">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end">
           <div className="flex flex-col gap-3">

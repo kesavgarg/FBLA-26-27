@@ -17,20 +17,37 @@ export default async function PrescriptionsPage() {
   return (
     <>
       <div>
-        <h1 className="text-[2rem] font-semibold tracking-tight">Prescriptions</h1>
-        <p className="text-lg text-ink/80">Every prescription on file. Doctors add new ones by approving a patient’s request. All records are fictional.</p>
+        <h1 className="text-[2rem] font-semibold tracking-tight">
+          Prescriptions
+        </h1>
+        <p className="text-lg text-ink/80">
+          Every prescription on file. Doctors add new ones by approving a
+          patient’s request. All records are fictional.
+        </p>
       </div>
       <div className="overflow-x-auto rounded-[var(--radius-card)] border border-line bg-canvas">
         <table className="w-full min-w-[56rem] text-left">
           <caption className="sr-only">All prescriptions</caption>
           <thead className="bg-sky-50 text-sm text-muted">
             <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Rx number</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Patient</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Medicine</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Directions</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Refills left</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Rx number
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Patient
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Medicine
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Directions
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Refills left
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Status
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -38,13 +55,21 @@ export default async function PrescriptionsPage() {
               const expired = rx.expiresOn < today;
               return (
                 <tr key={rx.id}>
-                  <td className="tabular px-4 py-3 font-semibold">{rx.rxNumber}</td>
+                  <td className="tabular px-4 py-3 font-semibold">
+                    {rx.rxNumber}
+                  </td>
                   <td className="px-4 py-3">{rx.patientName}</td>
                   <td className="px-4 py-3">
                     {rx.productName}
-                    {rx.prescriberName && <span className="block text-sm text-muted">by {rx.prescriberName}</span>}
+                    {rx.prescriberName && (
+                      <span className="block text-sm text-muted">
+                        by {rx.prescriberName}
+                      </span>
+                    )}
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-sm text-ink/85">{rx.directions}</td>
+                  <td className="max-w-xs px-4 py-3 text-sm text-ink/85">
+                    {rx.directions}
+                  </td>
                   <td className="tabular px-4 py-3">{rx.refillsRemaining}</td>
                   <td className="px-4 py-3">
                     {expired ? (
@@ -54,7 +79,9 @@ export default async function PrescriptionsPage() {
                     ) : rx.status === "pending_approval" ? (
                       <Badge tone="warning">Pending</Badge>
                     ) : (
-                      <Badge>{rx.status === "denied" ? "Denied" : "Inactive"}</Badge>
+                      <Badge>
+                        {rx.status === "denied" ? "Denied" : "Inactive"}
+                      </Badge>
                     )}
                   </td>
                 </tr>

@@ -1,11 +1,12 @@
 import type { Category } from "@/lib/domain/catalog";
-import { productPhoto } from "@/lib/product-photos";
+import { PRODUCT_RENDERS } from "@/lib/product-renders";
 import { cx } from "@/lib/utils";
 
 /**
- * Product picture. Catalog items show a real photo (free-licensed, credited
- * on /credits). Anything without a photo yet, such as a product the team
- * just added, falls back to a drawn package illustration.
+ * Product picture. Every catalog item shows a 3D studio render (made from
+ * src/lib/three/models.ts by presentation/tools/render-products.mjs), so the
+ * whole shop looks like one product family. Anything without a render yet,
+ * such as a product the team just added, falls back to a drawn package.
  *
  * Drawn package illustration (fallback):
  * The package shape follows the category — a bottle for tablets, a box for
@@ -111,7 +112,7 @@ export function ProductVisual({
   label: string;
   className?: string;
 }) {
-  const photo = productPhoto(slug);
+  const photo = slug in PRODUCT_RENDERS ? `/products/renders/${slug}.webp` : null;
   if (photo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- small local WebP files, already sized 800×700

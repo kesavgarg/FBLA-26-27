@@ -5,7 +5,7 @@ export const esPartner: typeof enPartner = {
   tabs: {
     label: "Secciones principales",
     home: "Inicio",
-    today: "Hoy",
+    today: "Panel",
     shop: "Tienda",
     relax: "Relajarse",
     services: "Servicios",
@@ -201,10 +201,23 @@ export const esPartner: typeof enPartner = {
     signOut: "Cerrar sesión",
   },
   credits: {
-    title: "Créditos de fotos",
-    subtitle: "Hasta que Goodson envíe fotos de sus propios estantes, las fotos de productos son tomas de estudio hechas con IA para este proyecto (las etiquetas muestran nuestras marcas inventadas) o imágenes con licencia libre de Wikimedia Commons. Cada una se acredita abajo.",
-    by: "Foto: {0}",
-    license: "Licencia",
-    source: "Fuente",
+    title: "Créditos de imágenes",
+    subtitle: "Hasta que Goodson envíe fotos de sus propios estantes, cada imagen de producto de este sitio es una representación 3D de estudio hecha para este proyecto. Los envases y las etiquetas muestran nuestras marcas inventadas, así que no aparece ningún producto, marca ni fotógrafo real.",
+    madeWith: "Hecho con",
+    tools: [
+      { name: "three.js", note: "Biblioteca de gráficos 3D, licencia MIT" },
+      { name: "Inter y Fraunces", note: "Tipografías de las etiquetas, licencia SIL Open Font" },
+    ],
+    note: "Las marcas distintas de Goodson son ficticias. Los precios, ingredientes y cantidades son solo para la demostración.",
+  },
+  hero: {
+    scroll: "Desplácese para abrir",
+    skip: "Saltar la introducción",
+    openTitle: "Abierto a lo que necesita",
+    openBody: "Recetas, medicinas de uso diario y los pequeños detalles, de la farmacia en la que Cumming confía desde 1959.",
+    swirlTitle: "Todo para su salud, en un solo remolino",
+    swirlBody: "Cada color es una parte de la tienda. Elija uno y empiece a comprar.",
+    chips: { pain: "Alivio del dolor", cold: "Gripe y resfriado", vitamins: "Vitaminas", firstAid: "Primeros auxilios", rx: "Recetas", care: "Cuidado diario" },
+    canvasNote: "Un frasco de pastillas se abre y pastillas de colores salen girando.",
   },
 };

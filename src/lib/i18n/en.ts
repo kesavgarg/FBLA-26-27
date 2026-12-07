@@ -194,7 +194,7 @@ export const en = {
     about: "About Goodson",
     services: "Services",
     relax: "Relax",
-    credits: "Photo credits",
+    credits: "Image credits",
   },
 };
 

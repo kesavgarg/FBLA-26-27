@@ -2,7 +2,11 @@ import "server-only";
 import type { Category } from "@/lib/domain/catalog";
 import type { OrderStatus } from "@/lib/domain/orders";
 import type { FulfillmentMethod } from "@/lib/domain/pricing";
-import { findAllergyConflict, findInteractions, type InteractionWarning } from "@/lib/domain/safety";
+import {
+  findAllergyConflict,
+  findInteractions,
+  type InteractionWarning,
+} from "@/lib/domain/safety";
 import type { RefillStatus } from "@/lib/domain/workflow";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -21,10 +25,16 @@ export type StaffOrderRow = {
   hasRx: boolean;
 };
 
-export type OrderFilters = { status: OrderStatus | "open" | "all"; fulfillment: FulfillmentMethod | "all"; q: string };
+export type OrderFilters = {
+  status: OrderStatus | "open" | "all";
+  fulfillment: FulfillmentMethod | "all";
+  q: string;
+};
 
 /** Order queue with filters. Search matches order number or customer name. */
-export async function listOrdersForStaff(filters: OrderFilters): Promise<StaffOrderRow[]> {
+export async function listOrdersForStaff(
+  filters: OrderFilters,
+): Promise<StaffOrderRow[]> {
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from("orders")
@@ -33,9 +43,16 @@ export async function listOrdersForStaff(filters: OrderFilters): Promise<StaffOr
     )
     .order("created_at", { ascending: filters.status === "open" })
     .limit(200);
-  if (filters.status === "open") query = query.in("status", ["received", "preparing", "ready_for_pickup", "out_for_delivery"]);
+  if (filters.status === "open")
+    query = query.in("status", [
+      "received",
+      "preparing",
+      "ready_for_pickup",
+      "out_for_delivery",
+    ]);
   else if (filters.status !== "all") query = query.eq("status", filters.status);
-  if (filters.fulfillment !== "all") query = query.eq("fulfillment", filters.fulfillment);
+  if (filters.fulfillment !== "all")
+    query = query.eq("fulfillment", filters.fulfillment);
   const { data, error } = await query;
   if (error) throw error;
 
@@ -53,7 +70,12 @@ export async function listOrdersForStaff(filters: OrderFilters): Promise<StaffOr
       pickupAt: row.pickup_slots?.starts_at ?? null,
       hasRx: row.order_items.some((item) => item.prescription_id),
     }))
-    .filter((row) => !needle || row.orderNumber.toLowerCase().includes(needle) || row.customerName.toLowerCase().includes(needle));
+    .filter(
+      (row) =>
+        !needle ||
+        row.orderNumber.toLowerCase().includes(needle) ||
+        row.customerName.toLowerCase().includes(needle),
+    );
 }
 
 export type StaffOrderDetail = StaffOrderRow & {
@@ -65,31 +87,58 @@ export type StaffOrderDetail = StaffOrderRow & {
   address: string | null;
   deliveryNotes: string | null;
   cancelReason: string | null;
-  items: Array<{ name: string; quantity: number; unitPriceCents: number; ingredient: string | null; rxNumber: string | null; allergyConflict: string | null }>;
+  pickupSlotId: string | null;
+  items: Array<{
+    productId: string;
+    name: string;
+    quantity: number;
+    unitPriceCents: number;
+    ingredient: string | null;
+    rxNumber: string | null;
+    allergyConflict: string | null;
+  }>;
   allergies: string[];
   medications: string[];
   interactions: InteractionWarning[];
-  messages: Array<{ id: string; body: string; kind: string; createdAt: string; fromStaff: boolean }>;
+  messages: Array<{
+    id: string;
+    body: string;
+    kind: string;
+    createdAt: string;
+    fromStaff: boolean;
+  }>;
 };
 
-export async function getOrderForStaff(id: string): Promise<StaffOrderDetail | null> {
+export async function getOrderForStaff(
+  id: string,
+): Promise<StaffOrderDetail | null> {
   const supabase = await createSupabaseServerClient();
   const { data: o } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, fulfillment, total_cents, subtotal_cents, tax_cents, delivery_fee_cents, created_at, delivery_line1, delivery_city, delivery_zip, delivery_notes, cancel_reason, customer_id, pickup_slots(starts_at), customer:profiles!orders_customer_id_fkey(full_name, phone), order_items(quantity, unit_price_cents, prescription_id, products(name, active_ingredient), prescriptions(rx_number)), messages(id, body, kind, created_at, sender_id)",
+      "id, order_number, status, fulfillment, total_cents, subtotal_cents, tax_cents, delivery_fee_cents, created_at, delivery_line1, delivery_city, delivery_zip, delivery_notes, cancel_reason, customer_id, pickup_slot_id, pickup_slots(starts_at), customer:profiles!orders_customer_id_fkey(full_name, phone), order_items(product_id, quantity, unit_price_cents, prescription_id, products(name, active_ingredient), prescriptions(rx_number)), messages(id, body, kind, created_at, sender_id)",
     )
     .eq("id", id)
     .maybeSingle();
   if (!o) return null;
 
   const [allergies, meds] = await Promise.all([
-    supabase.from("allergies").select("substance").eq("profile_id", o.customer_id),
-    supabase.from("current_medications").select("name, ingredient").eq("profile_id", o.customer_id),
+    supabase
+      .from("allergies")
+      .select("substance")
+      .eq("profile_id", o.customer_id),
+    supabase
+      .from("current_medications")
+      .select("name, ingredient")
+      .eq("profile_id", o.customer_id),
   ]);
   const allergyList = (allergies.data ?? []).map((a) => a.substance);
-  const itemIngredients = o.order_items.map((i) => i.products?.active_ingredient).filter((x): x is string => Boolean(x));
-  const medIngredients = (meds.data ?? []).map((m) => m.ingredient ?? m.name.split(" ")[0]);
+  const itemIngredients = o.order_items
+    .map((i) => i.products?.active_ingredient)
+    .filter((x): x is string => Boolean(x));
+  const medIngredients = (meds.data ?? []).map(
+    (m) => m.ingredient ?? m.name.split(" ")[0],
+  );
 
   return {
     id: o.id,
@@ -107,23 +156,36 @@ export async function getOrderForStaff(id: string): Promise<StaffOrderDetail | n
     createdAt: o.created_at,
     pickupAt: o.pickup_slots?.starts_at ?? null,
     hasRx: o.order_items.some((i) => i.prescription_id),
-    address: o.delivery_line1 ? `${o.delivery_line1}, ${o.delivery_city} ${o.delivery_zip}` : null,
+    address: o.delivery_line1
+      ? `${o.delivery_line1}, ${o.delivery_city} ${o.delivery_zip}`
+      : null,
     deliveryNotes: o.delivery_notes,
     cancelReason: o.cancel_reason,
+    pickupSlotId: o.pickup_slot_id,
     items: o.order_items.map((i) => ({
+      productId: i.product_id,
       name: i.products?.name ?? "",
       quantity: i.quantity,
       unitPriceCents: i.unit_price_cents,
       ingredient: i.products?.active_ingredient ?? null,
       rxNumber: i.prescriptions?.rx_number ?? null,
-      allergyConflict: findAllergyConflict(i.products?.active_ingredient, allergyList),
+      allergyConflict: findAllergyConflict(
+        i.products?.active_ingredient,
+        allergyList,
+      ),
     })),
     allergies: allergyList,
     medications: (meds.data ?? []).map((m) => m.name),
     interactions: findInteractions([...itemIngredients, ...medIngredients]),
     messages: [...o.messages]
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
-      .map((m) => ({ id: m.id, body: m.body, kind: m.kind, createdAt: m.created_at, fromStaff: m.sender_id !== o.customer_id })),
+      .map((m) => ({
+        id: m.id,
+        body: m.body,
+        kind: m.kind,
+        createdAt: m.created_at,
+        fromStaff: m.sender_id !== o.customer_id,
+      })),
   };
 }
 
@@ -178,13 +240,20 @@ export type InventoryRow = {
   quantity: number;
   lowStockThreshold: number;
   updatedAt: string | null;
+  nameEs: string;
+  description: string;
+  descriptionEs: string;
+  ingredient: string | null;
+  isFeatured: boolean;
 };
 
 export async function listInventory(): Promise<InventoryRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("products")
-    .select("id, slug, name, category, price_cents, is_active, requires_rx, inventory(quantity, low_stock_threshold, updated_at)")
+    .select(
+      "id, slug, name, name_es, description, description_es, active_ingredient, is_featured, category, price_cents, is_active, requires_rx, inventory(quantity, low_stock_threshold, updated_at)",
+    )
     .order("name");
   if (error) throw error;
   return (data ?? []).map((row) => ({
@@ -198,6 +267,11 @@ export async function listInventory(): Promise<InventoryRow[]> {
     quantity: row.inventory?.quantity ?? 0,
     lowStockThreshold: row.inventory?.low_stock_threshold ?? 5,
     updatedAt: row.inventory?.updated_at ?? null,
+    nameEs: row.name_es,
+    description: row.description,
+    descriptionEs: row.description_es,
+    ingredient: row.active_ingredient,
+    isFeatured: row.is_featured,
   }));
 }
 
@@ -236,4 +310,53 @@ export async function listAllPrescriptions(): Promise<TeamPrescriptionRow[]> {
     writtenOn: row.written_on,
     expiresOn: row.expires_on,
   }));
+}
+
+export type StaffSlot = {
+  id: string;
+  startsAt: string;
+  capacity: number;
+  booked: number;
+};
+
+/** Upcoming pickup times (next `days` store days), making sure they exist first. */
+export async function listPickupSlotsForStaff(days = 7): Promise<StaffSlot[]> {
+  const supabase = await createSupabaseServerClient();
+  await supabase.rpc("ensure_pickup_slots", { p_days: days });
+  const until = new Date(Date.now() + days * 86_400_000).toISOString();
+  const { data, error } = await supabase
+    .from("pickup_slots")
+    .select("id, starts_at, capacity, booked_count")
+    .gt("starts_at", new Date().toISOString())
+    .lt("starts_at", until)
+    .order("starts_at");
+  if (error) throw error;
+  return (data ?? []).map((s) => ({
+    id: s.id,
+    startsAt: s.starts_at,
+    capacity: s.capacity,
+    booked: s.booked_count,
+  }));
+}
+
+/** Products staff can add to an order: visible, in stock, no prescription needed. */
+export async function listAddableProducts(): Promise<
+  Array<{ id: string; name: string; priceCents: number; stock: number }>
+> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, name, price_cents, inventory(quantity)")
+    .eq("is_active", true)
+    .eq("requires_rx", false)
+    .order("name");
+  if (error) throw error;
+  return (data ?? [])
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      priceCents: p.price_cents,
+      stock: p.inventory?.quantity ?? 0,
+    }))
+    .filter((p) => p.stock > 0);
 }

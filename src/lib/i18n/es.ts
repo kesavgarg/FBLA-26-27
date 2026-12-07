@@ -194,6 +194,6 @@ export const es: Dictionary = {
     about: "Sobre Goodson",
     services: "Servicios",
     relax: "Relajarse",
-    credits: "Créditos de fotos",
+    credits: "Créditos de imágenes",
   },
 };
