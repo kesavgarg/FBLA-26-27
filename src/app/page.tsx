@@ -1,5 +1,6 @@
 import { ArrowRight, ClipboardPlus, Fingerprint, MessageCircleQuestion, Package } from "lucide-react";
 import { HeroWordmark } from "@/components/home/hero-wordmark";
+import HoneyFold from "@/components/effects/honey-fold";
 import { ShopPreview } from "@/components/home/shop-preview";
 import { ServicesGrid } from "@/components/services/services-grid";
 import { LiquidGlass } from "@/components/effects/liquid-glass";
@@ -27,6 +28,10 @@ export default async function HomePage() {
     <>
       {/* 1. Hero ------------------------------------------------------- */}
       <section className="relative overflow-hidden bg-[#0B1E30] text-white" aria-labelledby="hero-title">
+        {/* Quiet satin backdrop: muted navy and baby blue, faint and desaturated */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ opacity: 0.16, filter: "saturate(0.4)" }}>
+          <HoneyFold background="#7FA7C4" baseColor="#2A5C82" accentColor="#0B1E30" speed={22} hover={0} />
+        </div>
         <div className="wrap flex flex-wrap items-center justify-between gap-3 pt-10 text-[0.94rem] text-sky-100/80 lg:pt-14">
           <p className="font-medium text-sky-300">{t.brand.since}</p>
           <p>{t.home.heroNote}</p>
