@@ -72,6 +72,26 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Hero exit: the same satin pattern fades from navy blue into a faint beige, then into the white page. */}
+      <div aria-hidden="true" className="pointer-events-none relative h-56 overflow-hidden bg-white lg:h-72">
+        <div
+          className="absolute inset-0 bg-[#0B1E30]"
+          style={{ maskImage: "linear-gradient(to bottom, #000 0%, transparent 65%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, transparent 65%)" }}
+        >
+          <div className="absolute inset-0" style={{ opacity: 0.16, filter: "saturate(0.4)" }}>
+            <HoneyFold background="#7FA7C4" baseColor="#2A5C82" accentColor="#0B1E30" speed={22} hover={0} />
+          </div>
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{ maskImage: "linear-gradient(to bottom, transparent 20%, #000 55%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 20%, #000 55%, transparent 100%)" }}
+        >
+          <div className="absolute inset-0" style={{ opacity: 0.22, filter: "saturate(0.5)" }}>
+            <HoneyFold background="#D9C7A7" baseColor="#B89B6E" accentColor="#F3EDE2" speed={22} hover={0} />
+          </div>
+        </div>
+      </div>
+
       {/* 2. Shop ---------------------------------------------------------- */}
       <ShopPreview t={t} locale={locale} />
 
