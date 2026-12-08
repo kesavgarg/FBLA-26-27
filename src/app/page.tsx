@@ -27,10 +27,25 @@ export default async function HomePage() {
   return (
     <>
       {/* 1. Hero ------------------------------------------------------- */}
-      <section className="relative overflow-hidden bg-[#0B1E30] text-white" aria-labelledby="hero-title">
-        {/* Quiet satin backdrop: muted navy and baby blue, faint and desaturated */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ opacity: 0.16, filter: "saturate(0.4)" }}>
-          <HoneyFold background="#7FA7C4" baseColor="#2A5C82" accentColor="#0B1E30" speed={22} hover={0} />
+      <section className="relative overflow-hidden text-white" aria-labelledby="hero-title">
+        {/* Satin backdrop: navy fades out over the bottom band, then a faint beige pattern fades in and out into white. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div
+            className="absolute inset-0 bg-[#0B1E30]"
+            style={{ maskImage: "linear-gradient(to bottom, #000 calc(100% - 16rem), transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 16rem), transparent 100%)" }}
+          >
+            <div className="absolute inset-0" style={{ opacity: 0.16, filter: "saturate(0.4)" }}>
+              <HoneyFold background="#7FA7C4" baseColor="#2A5C82" accentColor="#0B1E30" speed={22} hover={0} />
+            </div>
+          </div>
+          <div
+            className="absolute inset-x-0 bottom-0 h-64"
+            style={{ maskImage: "linear-gradient(to bottom, transparent 0%, #000 50%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 50%, transparent 100%)" }}
+          >
+            <div className="absolute inset-0" style={{ opacity: 0.22, filter: "saturate(0.5)" }}>
+              <HoneyFold background="#D9C7A7" baseColor="#B89B6E" accentColor="#F3EDE2" speed={22} hover={0} />
+            </div>
+          </div>
         </div>
         <div className="wrap flex flex-wrap items-center justify-between gap-3 pt-10 text-[0.94rem] text-sky-100/80 lg:pt-14">
           <p className="font-medium text-sky-300">{t.brand.since}</p>
@@ -70,27 +85,8 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+        <div aria-hidden="true" className="h-64" />
       </section>
-
-      {/* Hero exit: the same satin pattern fades from navy blue into a faint beige, then into the white page. */}
-      <div aria-hidden="true" className="pointer-events-none relative h-56 overflow-hidden bg-white lg:h-72">
-        <div
-          className="absolute inset-0 bg-[#0B1E30]"
-          style={{ maskImage: "linear-gradient(to bottom, #000 0%, transparent 65%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, transparent 65%)" }}
-        >
-          <div className="absolute inset-0" style={{ opacity: 0.16, filter: "saturate(0.4)" }}>
-            <HoneyFold background="#7FA7C4" baseColor="#2A5C82" accentColor="#0B1E30" speed={22} hover={0} />
-          </div>
-        </div>
-        <div
-          className="absolute inset-0"
-          style={{ maskImage: "linear-gradient(to bottom, transparent 20%, #000 55%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 20%, #000 55%, transparent 100%)" }}
-        >
-          <div className="absolute inset-0" style={{ opacity: 0.22, filter: "saturate(0.5)" }}>
-            <HoneyFold background="#D9C7A7" baseColor="#B89B6E" accentColor="#F3EDE2" speed={22} hover={0} />
-          </div>
-        </div>
-      </div>
 
       {/* 2. Shop ---------------------------------------------------------- */}
       <ShopPreview t={t} locale={locale} />
