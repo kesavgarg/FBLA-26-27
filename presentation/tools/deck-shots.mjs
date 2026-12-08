@@ -47,6 +47,12 @@ async function shot(page, name, path, { wait = 600, before, full = false } = {})
   await shot(page, "05-shop", "/shop");
   await shot(page, "06-shop-home-medical", "/shop?category=home_medical", { before: (p) => p.evaluate(() => window.scrollTo(0, 280)) });
   await shot(page, "07-services", "/services");
+  await shot(page, "07b-help", "/help");
+  await shot(page, "02b-register-errors", "/register", {
+    before: async (p) => {
+      await p.getByRole("button", { name: /Create account/i }).last().click();
+    },
+  });
   await shot(page, "12-relax-dandelion", "/relax", {
     wait: 9000,
     before: async (p) => {
@@ -133,6 +139,9 @@ async function shot(page, name, path, { wait = 600, before, full = false } = {})
   await shot(page, "24-admin-home", "/owner");
   await shot(page, "25-admin-team", "/team");
   await shot(page, "26-staff-queue", "/staff");
+  await shot(page, "27-admin-reports", "/owner/reports");
+  await shot(page, "28-admin-audit", "/owner/audit");
+  await shot(page, "29-admin-users", "/owner/users");
   await ctx.close();
 }
 
