@@ -12,6 +12,8 @@ describe("help assistant", () => {
     expect(answerQuestion("where is my order").best?.id).toBe("track");
     expect(answerQuestion("sign in with touch id").best?.id).toBe("passkey");
     expect(answerQuestion("I forgot my password").best?.id).toBe("recover");
+    expect(answerQuestion("how do I order again").best?.id).toBe("reorder");
+    expect(answerQuestion("print a receipt").best?.id).toBe("reorder");
     expect(answerQuestion("make the text bigger").best?.id).toBe("accessibility");
   });
 

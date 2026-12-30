@@ -1,8 +1,10 @@
 import "server-only";
 import { cache } from "react";
 import type { Category, CatalogItem } from "@/lib/domain/catalog";
+import { isOutage } from "@/lib/domain/outage";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import backupProducts from "./backup-catalog.json";
 
 /**
  * Catalog and store-settings reads. Runs on the server with the visitor's
@@ -43,18 +45,28 @@ export const getStoreSettings = cache(async (): Promise<StoreSettings> => {
   };
 });
 
-/** All active products with stock, in the visitor's language. */
-export const listProducts = cache(async (locale: Locale): Promise<Product[]> => {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("products")
-    .select(
-      "id, slug, name, name_es, description, description_es, category, price_cents, requires_rx, is_featured, active_ingredient, image_alt, inventory(quantity, low_stock_threshold)",
-    )
-    .eq("is_active", true);
-  if (error) throw error;
+/** The catalog, and whether it is live or the saved copy. */
+export type Catalog = { products: Product[]; live: boolean };
 
-  return (data ?? []).map((row) => ({
+type ProductRow = {
+  id: string;
+  slug: string;
+  name: string;
+  name_es: string;
+  description: string;
+  description_es: string;
+  category: string;
+  price_cents: number;
+  requires_rx: boolean;
+  is_featured: boolean;
+  active_ingredient: string | null;
+  image_alt: string | null;
+  inventory?: { quantity: number; low_stock_threshold: number } | null;
+};
+
+/** Database row → Product, in the visitor's language. */
+function toProduct(row: ProductRow, locale: Locale): Product {
+  return {
     id: row.id,
     slug: row.slug,
     name: locale === "es" ? row.name_es : row.name,
@@ -67,13 +79,42 @@ export const listProducts = cache(async (locale: Locale): Promise<Product[]> => 
     imageAlt: row.image_alt,
     stock: row.inventory?.quantity ?? 0,
     lowStockThreshold: row.inventory?.low_stock_threshold ?? 5,
-  }));
-});
-
-export async function getProductBySlug(slug: string, locale: Locale): Promise<Product | null> {
-  const products = await listProducts(locale);
-  return products.find((product) => product.slug === slug) ?? null;
+  };
 }
+
+const READ_TIMEOUT_MS = 4000;
+/** After a failed read, use the saved copy for this long before trying again. */
+const RETRY_AFTER_MS = 10_000;
+let skipDatabaseUntil = 0;
+
+/**
+ * All active products with stock. If the database can't be reached, returns
+ * the saved copy (backup-catalog.json) with `live: false`, so the public
+ * pages keep working. Pages must then hide stock and buying. Any error that
+ * is NOT an outage is still thrown, so real bugs are never hidden.
+ */
+export const getCatalog = cache(async (locale: Locale): Promise<Catalog> => {
+  const backup = (): Catalog => ({ products: backupProducts.map((row) => toProduct(row, locale)), live: false });
+  if (Date.now() < skipDatabaseUntil) return backup();
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error, status } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, name_es, description, description_es, category, price_cents, requires_rx, is_featured, active_ingredient, image_alt, inventory(quantity, low_stock_threshold)",
+    )
+    .eq("is_active", true)
+    .abortSignal(AbortSignal.timeout(READ_TIMEOUT_MS))
+    .retry(false);
+
+  if (error) {
+    if (!isOutage(error, status)) throw error;
+    console.error("Database unreachable; showing the backup catalog.", error.message);
+    skipDatabaseUntil = Date.now() + RETRY_AFTER_MS;
+    return backup();
+  }
+  return { products: data.map((row) => toProduct(row, locale)), live: true };
+});
 
 /**
  * Personal context for the signed-in customer: their allergy list and any

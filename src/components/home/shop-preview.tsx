@@ -1,9 +1,10 @@
 import { ArrowRight, Search } from "lucide-react";
 import Link from "next/link";
+import { OfflineNotice } from "@/components/shop/offline-notice";
 import { ProductCard } from "@/components/shop/product-card";
 import { ProductVisual } from "@/components/shop/product-visual";
 import { buttonClasses } from "@/components/ui/button";
-import { listProducts } from "@/lib/data/catalog";
+import { getCatalog } from "@/lib/data/catalog";
 import { CATEGORIES, filterAndSortCatalog } from "@/lib/domain/catalog";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -26,7 +27,8 @@ const CATEGORY_PICTURE: Record<(typeof CATEGORIES)[number], string> = {
  * featured products (live from the database, with live stock).
  */
 export async function ShopPreview({ t, locale }: { t: Dictionary; locale: Locale }) {
-  const featured = filterAndSortCatalog(await listProducts(locale), { sort: "featured" })
+  const { products, live } = await getCatalog(locale);
+  const featured = filterAndSortCatalog(products, { sort: "featured" })
     .filter((product) => product.isFeatured && !product.requiresRx)
     .slice(0, 4);
 
@@ -86,10 +88,11 @@ export async function ShopPreview({ t, locale }: { t: Dictionary; locale: Locale
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
+          {!live && <OfflineNotice t={t} />}
           <ul className="grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {featured.map((product) => (
               <li key={product.id}>
-                <ProductCard product={product} t={t} />
+                <ProductCard product={product} t={t} live={live} />
               </li>
             ))}
           </ul>

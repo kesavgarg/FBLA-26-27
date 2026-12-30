@@ -154,6 +154,7 @@ export const en = {
     ...enShop.orderErrors,
     ...enHealth.healthErrors,
     generic: "Something went wrong. Please try again.",
+    serviceDown: "We can’t reach our database right now. Your account is safe. Please try again in a minute.",
     required: "This field is required.",
     email: "Enter an email like name@example.com.",
     passwordShort: "Use at least 10 characters.",
@@ -179,6 +180,9 @@ export const en = {
     notAllowed: "You don’t have access to that page.",
     signInRequired: "Please sign in to continue.",
     pageMissing: "We couldn’t find that page.",
+    pageFailedTitle: "This page couldn’t load",
+    pageFailedBody: "The problem is on our side, not yours. Try again, or come back in a few minutes. You can still browse the shop.",
+    tryAgain: "Try again",
   },
   account: {
     greeting: "Hello",

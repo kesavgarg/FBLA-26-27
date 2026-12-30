@@ -49,7 +49,7 @@ export function parseCatalogQuery(params: Record<string, string | string[] | und
 }
 
 /** Lower-case and strip accents so "vitamina" finds "Vitamína". */
-function normalize(text: string): string {
+export function normalizeSearchText(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
@@ -58,9 +58,9 @@ function normalize(text: string): string {
  * description ("vitamin d" matches "Vitamin D3 2000 IU").
  */
 export function matchesSearch(item: Pick<CatalogItem, "name" | "description">, search: string): boolean {
-  const words = normalize(search).split(/\s+/).filter(Boolean);
+  const words = normalizeSearchText(search).split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
-  const haystack = normalize(`${item.name} ${item.description}`);
+  const haystack = normalizeSearchText(`${item.name} ${item.description}`);
   return words.every((word) => haystack.includes(word));
 }
 

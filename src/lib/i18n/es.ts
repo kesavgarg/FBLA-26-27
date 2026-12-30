@@ -178,6 +178,10 @@ export const es: Dictionary = {
     tooManyRequests: "Demasiados intentos. Espere un minuto e inténtelo de nuevo.",
     notAllowed: "No tiene acceso a esa página.",
     signInRequired: "Inicie sesión para continuar.",
+    serviceDown: "No podemos conectar con nuestra base de datos ahora. Su cuenta está segura. Inténtelo de nuevo en un minuto.",
+    pageFailedTitle: "Esta página no se pudo cargar",
+    pageFailedBody: "El problema es nuestro, no suyo. Inténtelo de nuevo o vuelva en unos minutos. Aún puede ver la tienda.",
+    tryAgain: "Intentar de nuevo",
     pageMissing: "No encontramos esa página.",
   },
   account: {

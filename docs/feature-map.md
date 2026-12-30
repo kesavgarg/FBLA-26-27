@@ -37,7 +37,7 @@ Updated at the end of every phase. Use it to answer "show us the code for X" in 
 | Pickup time picker | `src/lib/domain/slots.ts`, `src/components/shop/slot-picker.tsx` | `groupSlotsByDay`, `formatStoreDateTime` |
 | Database error → friendly message | `src/lib/domain/db-errors.ts`, `src/lib/actions/result.ts` | `parseDbError`, `fillTemplate`, `dbErrorMessage` |
 | Checkout / quantity validation | `src/lib/validation/ordering.ts` | `quantitySchema`, `checkoutSchema`, `refillSchema` |
-| Data reads | `src/lib/data/catalog.ts`, `cart.ts`, `orders.ts` | `listProducts`, `getShopperContext`, `getCart`, `listMyOrders`, `getMyOrder`, `listOpenSlots`, `listMyPrescriptions` |
+| Data reads | `src/lib/data/catalog.ts`, `cart.ts`, `orders.ts` | `getCatalog`, `getShopperContext`, `getCart`, `listMyOrders`, `getMyOrder`, `listOpenSlots`, `listMyPrescriptions` |
 | Server actions | `src/lib/actions/cart.ts`, `orders.ts` | `addToCartAction`, `updateCartLineAction`, `removeCartLineAction`, `placeOrderAction`, `cancelOrderAction`, `requestRefillAction` |
 | Pages | `src/app/shop`, `shop/[slug]`, `cart`, `checkout`, `account`, `account/orders`, `account/orders/[id]`, `account/prescriptions` | |
 | Product art (no stock photos) | `src/components/shop/product-visual.tsx` | `ProductVisual` |
@@ -94,3 +94,22 @@ Updated at the end of every phase. Use it to answer "show us the code for X" in 
 | Velour "Place order" button | `src/components/effects/velour-bolster.tsx`, `src/components/shop/place-order-button.tsx` | decoration only; submits the real form; plain button when pending or Reduce Motion |
 | Big cursor (Accessibility menu) | `src/components/layout/big-cursor.tsx`, `src/lib/preferences/display.ts` (`bigCursor`, cookie `l…c…m…k…`) | names what it points at; old cookies still read |
 | 7-minute presenter plan | `src/app/owner/demo/page.tsx` | `PLAN` and a start time on each demo step |
+
+## December 2026 — Reliability and smarter ordering
+
+| Feature | Files | Key functions / objects |
+|---|---|---|
+| Site stays up when the database is down | `src/lib/domain/outage.ts`, `src/lib/data/catalog.ts`, `src/lib/data/backup-catalog.json`, `src/components/shop/offline-notice.tsx` | `isOutage`, `getCatalog` (returns `live: false` with the saved copy), `OfflineNotice` |
+| Friendly error pages | `src/app/error.tsx`, `src/app/global-error.tsx` | `PageError`, `GlobalError` |
+| Outage is never mistaken for "signed out" or "wrong password" | `src/lib/auth/session.ts`, `src/lib/auth/actions.ts`, `src/proxy.ts` | `readSession`, `requireRole`, `serviceDown` message |
+| Health check + daily keep-alive | `src/app/api/health/route.ts`, `vercel.json` | `GET` |
+| Spelling help in search | `src/lib/domain/search.ts`, `src/app/shop/page.tsx` | `editDistance` (Levenshtein), `suggestSearch` |
+| Fit my cart to my limit | `src/lib/domain/budget.ts`, `src/components/shop/budget-fit.tsx`, `src/lib/actions/reorder.ts` | `planWithinBudget` (dynamic programming), `fitCartToBudgetAction` |
+| Buy it again | `src/lib/domain/reorder.ts`, `src/components/orders/buy-again-form.tsx`, `src/lib/actions/reorder.ts` | `planReorder`, `buyAgainAction` |
+| Printable receipt | `src/components/orders/receipt.tsx` | `Receipt` |
+| Restock forecast + CSV | `src/lib/domain/restock.ts`, `src/app/owner/restock/page.tsx`, `owner/restock/export/route.ts` | `forecastRestock`, `parseCoverDays` |
+| Content Security Policy | `next.config.ts` | `contentSecurityPolicy` |
+| Offline demo in one command | `scripts/offline-demo.mjs`, `scripts/export-backup-catalog.mjs` | `npm run demo:offline`, `npm run backup:catalog` |
+| Automatic checks on GitHub | `.github/workflows/ci.yml` | lint, types, unit tests, build, outage tests |
+| Header fits in Larger Text | `src/app/globals.css` | `@custom-variant wide` |
+| Tests | `tests/unit/search.test.ts`, `budget-plan.test.ts`, `reorder.test.ts`, `restock.test.ts`, `outage.test.ts`, `tests/e2e/smart-features.spec.ts`, `tests/outage/outage.spec.ts` | |

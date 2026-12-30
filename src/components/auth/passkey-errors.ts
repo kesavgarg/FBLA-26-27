@@ -1,3 +1,4 @@
+import { isOutage } from "@/lib/domain/outage";
 import type { ErrorKey } from "@/lib/validation/auth";
 
 /**
@@ -12,6 +13,7 @@ export function passkeyErrorKey(error: unknown): ErrorKey {
 
   if (typeof window !== "undefined" && !window.PublicKeyCredential) return "passkeyUnsupported";
   if (text.includes("passkey_disabled") || text.includes("passkeys are disabled")) return "passkeyDisabled";
+  if (isOutage(err) && !text.includes("notallowed") && !text.includes("ceremony")) return "serviceDown";
   if (err.status === 429 || text.includes("rate")) return "tooManyRequests";
   if (text.includes("notallowed") || text.includes("ceremony_aborted") || text.includes("abort")) {
     return "passkeyCancelled";

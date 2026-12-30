@@ -10,6 +10,24 @@
  */
 @import "tailwindcss";
 
+/*
+ * "wide:" = the full tab bar fits in the header. Larger text needs a wider
+ * window, and a normal breakpoint can't know the text size, so it has its own.
+ * Below this width the tabs move to the bar at the bottom of the screen.
+ */
+@custom-variant wide {
+  @media (min-width: 80rem) {
+    html:not([data-text="large"]) & {
+      @slot;
+    }
+  }
+  @media (min-width: 110rem) {
+    html[data-text="large"] & {
+      @slot;
+    }
+  }
+}
+
 @theme {
   /* Fonts (loaded with next/font in layout.tsx) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

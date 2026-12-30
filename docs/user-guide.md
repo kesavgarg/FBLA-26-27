@@ -10,14 +10,18 @@ Live site: https://goodson-ordering.vercel.app · Help inside the app: **Help** 
 - **Keyboard:** press Tab once on any page to show **Skip to content**. Every button and link can be reached with Tab and used with Enter.
 - **Signing in:** use **Sign in with passkey** (Touch ID) if you've added one, or your email and password. **Can’t sign in?** sends a one-time sign-in link to your email.
 
+- **"Showing our saved catalog":** the site can't reach live stock, so you can look but not order. Try again in a few minutes.
+
 ## Customers
 
 | I want to… | Where | What happens |
 |---|---|---|
-| Find a product | **Shop** | Search, filter by category, sort by price or name. Sold-out items say so; items you're allergic to are marked "Blocked for your safety". |
+| Find a product | **Shop** | Search (small spelling mistakes are fixed for you, and it says so), filter by category, sort by price or name. Sold-out items say so; items you're allergic to are marked "Blocked for your safety". |
 | Buy something | Product → **Add to cart** → **Cart** → **Go to checkout** | Choose **Pickup** (pick a time) or **Delivery** (Cumming-area ZIP codes 30040, 30041, 30028). Tax applies to non-prescription items only. Payment is simulated; no card is asked for. |
-| Set a spending limit | **Cart** → Spending limit | Checkout is blocked if the cart is over your limit. |
+| Set a spending limit | **Cart** → Spending limit | Checkout is blocked if the cart is over your limit. **Fit my cart to my limit** then shows the smallest change that fits. Nothing changes until you press **Make these changes**, and prescriptions are never removed. |
 | Track or cancel an order | **My account → Orders** | The tracker shows each step. You can cancel until the pharmacy starts preparing it. |
+| Order the same things again | **My account → Orders** → an order → **Buy it again** | Adds the items at today's prices and tells you about anything it couldn't add. |
+| Get a paper receipt | Same page → **Print receipt** | Prints a one-page receipt. |
 | Refill a prescription | **My account → Prescriptions** | Each card says whether a refill is possible and, if not, why (expired, no refills left, already in progress). |
 | Check a symptom | **Health → Start a symptom check** | Answer a few questions. You'll see one of three results: *call 911 / Poison Control*, *a clinician should look at this* (send it to the doctor), or *self-care ideas*. The optional Apple Watch step uses **simulated sample data**, clearly labelled. |
 | Follow a doctor request | **Health → Doctor requests** | Shows where your request is. If the doctor asks a question, reply there. When approved, the prescription item unlocks for you only. |
@@ -40,6 +44,7 @@ Live site: https://goodson-ordering.vercel.app · Help inside the app: **Help** 
 |---|---|
 | **Overview** | Orders, revenue, top products, pickup vs delivery, consult and refill timing for a date range. Demo data is labelled simulated. |
 | **Reports** | Group by day, week, category or product; choose columns; **Download CSV** or **Print**. |
+| **Restock** | How many days each product will last at the recent sales pace, and how many to order. Choose the dates and how many days to cover; download the order list. |
 | **Audit log** | Who did what and when (orders, approvals, stock, role changes, resets). |
 | **Users** | Give or remove staff / doctor / owner access. |
 | **Settings** | Tax rate, delivery fee, free-delivery threshold. |

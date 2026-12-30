@@ -38,7 +38,7 @@ export function CartLineRow({ line }: { line: Line }) {
 
   return (
     <li className="grid grid-cols-[88px_1fr] gap-4 py-5 sm:grid-cols-[112px_1fr_auto] sm:items-center sm:gap-6">
-      <Link href={`/shop/${line.slug}`} className="overflow-hidden rounded-[var(--radius-field)] border border-line">
+      <Link href={`/shop/${line.slug}`} className="self-start overflow-hidden rounded-[var(--radius-field)] border border-line sm:self-center">
         <ProductVisual slug={line.slug} category={line.category} label={line.name} />
       </Link>
 

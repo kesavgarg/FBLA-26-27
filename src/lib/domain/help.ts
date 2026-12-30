@@ -120,11 +120,21 @@ export const HELP_ENTRIES: readonly HelpEntry[] = [
     id: "budget",
     question: { en: "Can I set a spending limit?", es: "¿Puedo fijar un límite de gasto?" },
     answer: {
-      en: "Yes. On the cart page, enter an amount under Spending limit. We show how much is left and stop checkout if the cart goes over it.",
-      es: "Sí. En el carrito, ingrese una cantidad en Límite de gasto. Mostramos cuánto queda y no deja pagar si el carrito lo pasa.",
+      en: "Yes. On the cart page, enter an amount under Spending limit. We show how much is left and stop checkout if the cart goes over it. If you go over, we suggest the smallest change that fits; nothing is removed until you agree.",
+      es: "Sí. En el carrito, ingrese una cantidad en Límite de gasto. Mostramos cuánto queda y no deja pagar si el carrito lo pasa. Si lo pasa, sugerimos el cambio más pequeño; no se quita nada hasta que usted acepte.",
     },
     keywords: ["budget", "limit", "spend", "spending", "presupuesto", "limite", "gasto"],
     href: "/cart",
+  },
+  {
+    id: "reorder",
+    question: { en: "How do I order the same things again?", es: "¿Cómo pido lo mismo otra vez?" },
+    answer: {
+      en: "Open My account → Orders, choose a past order, and press Buy it again. Items go in your cart at today’s prices. Anything sold out is listed, and prescriptions are done from Refills. You can also print a receipt there.",
+      es: "Abra Mi cuenta → Pedidos, elija un pedido anterior y presione Comprar de nuevo. Los productos van al carrito con los precios de hoy. Le decimos si algo está agotado; las recetas se piden en Resurtidos. Ahí también puede imprimir un recibo.",
+    },
+    keywords: ["reorder", "buy again", "order again", "same order", "same things", "receipt", "print", "comprar de nuevo", "otra vez", "mismo pedido", "recibo", "imprimir"],
+    href: "/account/orders",
   },
   {
     id: "symptom",

@@ -7,8 +7,11 @@ import type { Dictionary } from "@/lib/i18n";
 import { ProductVisual } from "./product-visual";
 import { StockBadge } from "./stock-badge";
 
-/** One product tile in the shop grid. The whole card links to the product page. */
-export function ProductCard({ product, t }: { product: Product; t: Dictionary }) {
+/**
+ * One product tile in the shop grid. The whole card links to the product page.
+ * Stock is hidden when the catalog isn't live, because it could be wrong.
+ */
+export function ProductCard({ product, t, live }: { product: Product; t: Dictionary; live: boolean }) {
   return (
     <Link
       href={`/shop/${product.slug}`}
@@ -33,7 +36,7 @@ export function ProductCard({ product, t }: { product: Product; t: Dictionary })
               {t.shop.rxRequired}
             </Badge>
           ) : (
-            <StockBadge stock={product.stock} threshold={product.lowStockThreshold} t={t} />
+            live && <StockBadge stock={product.stock} threshold={product.lowStockThreshold} t={t} />
           )}
         </div>
       </div>

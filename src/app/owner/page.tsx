@@ -98,9 +98,14 @@ export default async function OwnerHomePage({ searchParams }: PageProps<"/owner"
             <AlertTriangle className="size-5 text-warning" aria-hidden="true" />
             Inventory alerts
           </h2>
-          <Link href="/staff/inventory" className="font-semibold text-action hover:underline">
-            Open inventory
-          </Link>
+          <div className="flex flex-wrap gap-x-5">
+            <Link href="/owner/restock" className="font-semibold text-action hover:underline">
+              See what to order
+            </Link>
+            <Link href="/staff/inventory" className="font-semibold text-action hover:underline">
+              Open inventory
+            </Link>
+          </div>
         </div>
         {alerts.length === 0 ? (
           <p className="text-muted">Every active product is above its low-stock level.</p>

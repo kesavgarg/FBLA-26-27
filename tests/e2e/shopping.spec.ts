@@ -85,7 +85,8 @@ test("full order: cart totals, checkout validation, order placed, persists, canc
 
   // Persists after a refresh and shows up in history.
   await page.reload();
-  await expect(page.getByText(orderNumber)).toBeVisible();
+  // Exact, because the hidden print-only receipt also contains the number.
+  await expect(page.getByText(orderNumber, { exact: true })).toBeVisible();
   await page.goto("/account/orders");
   await expect(page.getByText(orderNumber)).toBeVisible();
 

@@ -293,7 +293,7 @@ export function GlassTabs({
                     dock
                       ? "min-h-14 flex-col gap-0.5 px-1 text-[0.7rem]"
                       : "min-h-11 gap-2 px-3.5 text-[0.93rem] 2xl:px-4",
-                    lit ? "text-ink" : "text-ink/55 hover:text-ink",
+                    lit ? "text-ink" : "text-muted hover:text-ink",
                   )}
                 >
                   {Icon && (

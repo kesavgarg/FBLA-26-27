@@ -6,7 +6,7 @@ import { Logo } from "./logo";
 export async function SiteFooter() {
   const { t } = await getDictionary();
   return (
-    <footer className="mt-auto border-t border-line bg-sky-50 pb-24 xl:pb-0 print:hidden">
+    <footer className="mt-auto border-t border-line bg-sky-50 pb-24 wide:pb-0 print:hidden">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr]">
         <div className="flex flex-col gap-4">
           <Logo />

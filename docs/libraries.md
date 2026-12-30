@@ -33,7 +33,7 @@ Everything the project depends on, with the exact versions installed and each li
 |---|---|
 | [Supabase](https://supabase.com) (free plan) | Hosted Postgres database and authentication |
 | [Vercel](https://vercel.com) (free plan) | Hosting; rebuilds the live site on every push to GitHub |
-| [GitHub](https://github.com/kesavgarg/FBLA-26-27) | Source code and history |
+| [GitHub](https://github.com/kesavgarg/FBLA-26-27) | Source code and history; GitHub Actions runs the automatic checks on every push |
 
 ## Fonts
 

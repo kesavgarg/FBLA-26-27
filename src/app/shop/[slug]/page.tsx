@@ -2,13 +2,14 @@ import { ArrowLeft, Lock, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/shop/add-to-cart-form";
+import { OfflineNotice } from "@/components/shop/offline-notice";
 import { ProductVisual } from "@/components/shop/product-visual";
 import { StockBadge } from "@/components/shop/stock-badge";
 import { Alert } from "@/components/ui/alert";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { getSessionUser } from "@/lib/auth/session";
-import { getProductBySlug, getShopperContext, getStoreSettings } from "@/lib/data/catalog";
+import { getCatalog, getShopperContext, getStoreSettings } from "@/lib/data/catalog";
 import { fillTemplate } from "@/lib/domain/db-errors";
 import { maxOrderableQuantity } from "@/lib/domain/inventory";
 import { formatCents } from "@/lib/format";
@@ -17,12 +18,14 @@ import { getDictionary } from "@/lib/i18n/server";
 export async function generateMetadata({ params }: PageProps<"/shop/[slug]">) {
   const { slug } = await params;
   const { locale } = await getDictionary();
-  const product = await getProductBySlug(slug, locale);
+  const { products } = await getCatalog(locale);
+  const product = products.find((item) => item.slug === slug);
   return { title: product?.name ?? "Product" };
 }
 
 /**
  * Product detail. Decides which buying option to show, in this order:
+ *   database unreachable → "ordering is paused"
  *   signed out → "Sign in to buy"
  *   allergy match → blocked with the reason
  *   prescription item → locked unless an approved first fill exists
@@ -33,19 +36,23 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">) {
 export default async function ProductPage({ params }: PageProps<"/shop/[slug]">) {
   const { slug } = await params;
   const { t, locale } = await getDictionary();
-  const [product, user, settings] = await Promise.all([getProductBySlug(slug, locale), getSessionUser(), getStoreSettings()]);
+  const [{ products, live }, user] = await Promise.all([getCatalog(locale), getSessionUser()]);
+  const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
 
-  const context = user ? await getShopperContext(user.id) : null;
+  const context = live && user ? await getShopperContext(user.id) : null;
   const allergen =
     context && product.activeIngredient && context.allergies.includes(product.activeIngredient.toLowerCase())
       ? product.activeIngredient
       : null;
   const firstFill = context?.firstFills.get(product.id) ?? null;
-  const max = maxOrderableQuantity(product.stock, settings.maxLineQuantity, product.requiresRx);
+  const perLineLimit = live && user ? (await getStoreSettings()).maxLineQuantity : 0;
+  const max = maxOrderableQuantity(product.stock, perLineLimit, product.requiresRx);
 
   let buying: React.ReactNode;
-  if (!user) {
+  if (!live) {
+    buying = <OfflineNotice t={t} />;
+  } else if (!user) {
     buying = (
       <ButtonLink href={`/login?next=${encodeURIComponent(`/shop/${product.slug}`)}`} size="lg">
         {t.shop.signInToBuy}
@@ -104,7 +111,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
                 {t.shop.rxRequired}
               </Badge>
             ) : (
-              <StockBadge stock={product.stock} threshold={product.lowStockThreshold} t={t} />
+              live && <StockBadge stock={product.stock} threshold={product.lowStockThreshold} t={t} />
             )}
           </div>
           <h1 className="text-[2rem] leading-tight font-semibold tracking-tight sm:text-[2.4rem]">{product.name}</h1>

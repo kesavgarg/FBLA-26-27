@@ -5,6 +5,13 @@ import type { Database } from "./database.types";
 import { getPublicSupabaseEnv } from "./env";
 
 /**
+ * Give up on a request after 8 seconds, so an unreachable database shows a
+ * clear message instead of a page that loads forever.
+ */
+const fetchWithTimeout: typeof fetch = (input, init) =>
+  fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(8000) });
+
+/**
  * Supabase client for Server Components, Server Actions and Route Handlers.
  *
  * It acts AS THE SIGNED-IN USER (their session cookie is attached), so every
@@ -15,6 +22,7 @@ export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   return createServerClient<Database>(url, anonKey, {
+    global: { fetch: fetchWithTimeout },
     cookies: {
       getAll() {
         return cookieStore.getAll();

@@ -68,8 +68,14 @@ Pick your own true answer. Good candidates:
 **Walk us through this function.**
 Be ready for `calculateOrderTotals` (`src/lib/domain/pricing.ts`), `triageSymptoms`, `getRefillEligibility` (`refills.ts`), `answerQuestion` (`help.ts`) and `place_order`. `docs/feature-map.md` lists where every feature lives.
 
+**Show us an algorithm you wrote.**
+`planWithinBudget` in `src/lib/domain/budget.ts`. When the cart is over the customer's limit, it finds the quantities that fit while keeping as much as possible. Trying every combination would be too slow for a big cart, so it lists every subtotal it could reach, one unit at a time, and picks the largest that fits (dynamic programming). Prescriptions are never removed. A unit test compares it with a slow try-everything version on 150 random carts.
+
+**What happens if the database goes down?**
+Visitors see a saved catalog with a clear notice, and ordering is paused, because an old stock count would be wrong. `npm run test:outage` proves it by running the site with a database address that doesn't exist.
+
 ## Backup plan
 
-- **No Wi-Fi:** run everything on the laptop. Start Docker → `npx supabase start` → `npm run dev` → open `http://localhost:3000`. Local passkeys must be added on `localhost` ahead of time.
+- **No Wi-Fi:** run everything on the laptop. At home, with internet: `npm run demo:offline -- --prepare`. At the venue: open Docker Desktop, then `npm run demo:offline`, then open `http://localhost:3000`. It resets the demo data each time. Practise it once with Wi-Fi turned off. Local passkeys must be added on `localhost` ahead of time.
 - **Laptop trouble:** a screen recording of the full demo plus screenshots of each step on a second device. *(To do: record this after the final rehearsal. It does not exist yet.)*
 - **Something breaks mid-demo:** Reset demo data from the Presenter guide (takes a few seconds), then continue from the current step.

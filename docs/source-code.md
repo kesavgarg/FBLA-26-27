@@ -2,15 +2,15 @@
 
 All source code is public on GitHub: **https://github.com/kesavgarg/FBLA-26-27**
 
-Written in TypeScript (website and tests) and SQL (database). About 20,700 lines across 179 files (including about 1,000 lines of the adapted Velour Bolster effect, credited in attribution.md).
+Written in TypeScript (website and tests) and SQL (database). About 32,600 lines across 236 files (including about 1,700 lines of the adapted Velour Bolster effect and the 674-line saved catalog, credited in attribution.md).
 
 | Folder | Files | Lines | What's in it |
 |---|---|---|---|
-| `src/app/` | 43 | 3,521 | One folder per page; the URL matches the folder (`src/app/checkout/page.tsx` is `/checkout`) |
-| `src/components/` | 56 | 7,058 | Reusable screen pieces: buttons, cards, cart rows, the symptom-check wizard, charts |
-| `src/lib/` | 57 | 6,399 | Business rules, validation, server actions, database reads, English/Spanish text |
-| `supabase/migrations/` | 7 | 2,042 | Database tables, security rules and functions (SQL) |
-| `tests/` | 16 | 1,656 | 76 unit tests and 50 browser/database tests |
+| `src/app/` | 57 | 5,229 | One folder per page; the URL matches the folder (`src/app/checkout/page.tsx` is `/checkout`) |
+| `src/components/` | 71 | 11,402 | Reusable screen pieces: buttons, cards, cart rows, the symptom-check wizard, charts |
+| `src/lib/` | 72 | 10,845 | Business rules, validation, server actions, database reads, English/Spanish text |
+| `supabase/migrations/` | 9 | 2,637 | Database tables, security rules and functions (SQL) |
+| `tests/` | 26 | 2,426 | 119 unit tests, 66 browser/database tests and 7 no-database tests |
 
 ## How the code is organized
 
@@ -28,7 +28,11 @@ Each layer has one job, so every part is easy to find and explain:
 | `safety.ts` | `findAllergyConflict`, `findInteractions` | Allergy and interaction warnings |
 | `refills.ts` | `getRefillEligibility` | Whether a prescription can be refilled, and why not |
 | `inventory.ts` | `getStockStatus` | In stock, low, or sold out |
-| `budget.ts` | `checkBudget` | Whether the cart is over the spending limit |
+| `budget.ts` | `checkBudget`, `planWithinBudget` | Whether the cart is over the spending limit, and the smallest change that fits |
+| `search.ts` | `suggestSearch` | The closest correct spelling for a search |
+| `reorder.ts` | `planReorder` | What a past order can put back in the cart, and why some items can't |
+| `restock.ts` | `forecastRestock` | Days of stock left and how many to order |
+| `outage.ts` | `isOutage` | Whether an error means the database can't be reached |
 | `workflow.ts` | `nextOrderStatus` | The only allowed next step for an order |
 | `analytics.ts` | `computeDashboard`, `buildReport`, `toCsv` | Owner analytics and reports |
 | `help.ts` | `answerQuestion` | The help assistant's answer |
@@ -39,7 +43,7 @@ Each layer has one job, so every part is easy to find and explain:
 ## Comments and naming
 
 - Files open with a comment explaining their purpose, and business rules explain the "why" next to the code.
-- Most exported functions (170 of 207) have a comment directly above saying what they do.
+- Most exported functions (291 of 341) have a comment directly above saying what they do.
 - Names say what things are: `requireRole`, `calculateOrderTotals`, `cancel_my_order`.
 - Money is stored as whole cents (`price_cents`) to avoid rounding errors.
 

@@ -1,16 +1,19 @@
 import { Search, SearchX } from "lucide-react";
 import { Suspense } from "react";
 import { GlassTabs } from "@/components/layout/glass-tabs";
+import { OfflineNotice } from "@/components/shop/offline-notice";
 import { ProductCard } from "@/components/shop/product-card";
 import { SortSelect } from "@/components/shop/sort-select";
+import { Alert } from "@/components/ui/alert";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
-import { listProducts } from "@/lib/data/catalog";
+import { getCatalog } from "@/lib/data/catalog";
 import {
   CATEGORIES,
   filterAndSortCatalog,
   parseCatalogQuery,
 } from "@/lib/domain/catalog";
 import { fillTemplate } from "@/lib/domain/db-errors";
+import { suggestSearch } from "@/lib/domain/search";
 import { getDictionary } from "@/lib/i18n/server";
 
 export const metadata = { title: "Shop" };
@@ -23,7 +26,15 @@ export const metadata = { title: "Shop" };
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const query = parseCatalogQuery(await searchParams);
   const { t, locale } = await getDictionary();
-  const products = filterAndSortCatalog(await listProducts(locale), query);
+  const catalog = await getCatalog(locale);
+  let products = filterAndSortCatalog(catalog.products, query);
+
+  // Nothing found? Fix likely typing mistakes ("vitamn") and search again.
+  let suggestion: string | null = null;
+  if (products.length === 0 && query.search) {
+    suggestion = suggestSearch(catalog.products, query.search);
+    if (suggestion) products = filterAndSortCatalog(catalog.products, { ...query, search: suggestion });
+  }
 
   /** Link to the same page with one filter changed. */
   const hrefWith = (category: string | null) => {
@@ -110,6 +121,11 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         </Suspense>
       </div>
 
+      {!catalog.live && <OfflineNotice t={t} />}
+      {suggestion && products.length > 0 && (
+        <Alert tone="info">{fillTemplate(t.shop.showingFor, [query.search, suggestion])}</Alert>
+      )}
+
       {products.length === 0 ? (
         <div className="flex flex-col items-start gap-4 rounded-[var(--radius-card)] border border-dashed border-line-strong p-10">
           <SearchX className="size-8 text-muted" aria-hidden="true" />
@@ -127,7 +143,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           <ul className="grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
               <li key={product.id}>
-                <ProductCard product={product} t={t} />
+                <ProductCard product={product} t={t} live={catalog.live} />
               </li>
             ))}
           </ul>

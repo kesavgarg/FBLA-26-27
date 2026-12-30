@@ -126,11 +126,11 @@ export async function SiteHeader({ display }: { display: DisplayPrefs }) {
           </a>
           <Logo />
 
-          <Suspense fallback={<div className="hidden flex-1 xl:block" />}>
+          <Suspense fallback={<div className="hidden flex-1 wide:block" />}>
             <GlassTabs
               tabs={tabs.wide}
               label={t.tabs.label}
-              className="hidden flex-1 justify-center xl:flex"
+              className="hidden flex-1 justify-center wide:flex"
             />
           </Suspense>
 
@@ -160,7 +160,7 @@ export async function SiteHeader({ display }: { display: DisplayPrefs }) {
             )}
             {user ? (
               // Icon-only here (the tab bar is full); Profile also has a labelled Sign out.
-              <form action={signOutAction} className="hidden xl:block">
+              <form action={signOutAction} className="hidden wide:block">
                 <button
                   type="submit"
                   title={t.nav.signOut}
@@ -186,7 +186,7 @@ export async function SiteHeader({ display }: { display: DisplayPrefs }) {
           tabs={tabs.dock}
           label={t.tabs.label}
           variant="dock"
-          className="xl:hidden"
+          className="wide:hidden"
         />
       </Suspense>
     </>

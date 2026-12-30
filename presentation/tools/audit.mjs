@@ -5,11 +5,14 @@ import path from "node:path";
 const B = "http://localhost:3000";
 const AXE = path.resolve("node_modules/axe-core/axe.min.js");
 const PUBLIC = ["/", "/shop", "/shop/select-vitamin-d3", "/about", "/help", "/privacy", "/login", "/register", "/recover"];
+// The doctor login can be changed in .env.local, like in the browser tests.
+const DOCTOR = process.env.DEMO_DOCTOR_EMAIL?.trim().toLowerCase() ?? "doctor@goodson-demo.example";
+const passwordFor = (email) => (email === DOCTOR && process.env.DEMO_DOCTOR_PASSWORD) || process.env.DEMO_USER_PASSWORD;
 const ROLES = {
   "margaret@goodson-demo.example": ["/account", "/account/orders", "/account/prescriptions", "/account/health", "/account/health/check", "/account/consults", "/account/security", "/cart", "/checkout"],
   "pharmacist@goodson-demo.example": ["/staff", "/staff/refills", "/staff/inventory"],
-  "doctor@goodson-demo.example": ["/doctor"],
-  "owner@goodson-demo.example": ["/owner", "/owner/reports", "/owner/audit", "/owner/users", "/owner/settings", "/owner/usability", "/owner/demo"],
+  [DOCTOR]: ["/doctor"],
+  "owner@goodson-demo.example": ["/owner", "/owner/reports", "/owner/restock", "/owner/audit", "/owner/users", "/owner/settings", "/owner/usability", "/owner/demo"],
 };
 const browser = await chromium.launch();
 const axeHits = {};
@@ -37,17 +40,15 @@ async function run(width, display, doAxe) {
     if (display) await ctx.addCookies([{ name: "gd_display", value: display, url: B }]);
     await page.goto(B + "/login");
     await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Password", { exact: true }).fill(process.env.DEMO_USER_PASSWORD);
+    await page.getByLabel("Password", { exact: true }).fill(passwordFor(email));
     await page.getByRole("button", { name: "Sign in with password" }).click();
     await page.waitForURL((u) => !u.pathname.startsWith("/login"));
     for (const p of paths) await visit(p);
   }
   await ctx.close();
 }
-await run(1280, null, true);
-await run(1280, "l1c1m0k1", true);
-await run(390, null, false);
-await run(320, null, false);
+// Each run has its own browser session and only reads pages, so they can overlap.
+await Promise.all([run(1280, null, true), run(1280, "l1c1m0k1", true), run(390, null, false), run(320, null, false)]);
 await run(390, "l1c0m0k0", false);
 await browser.close();
 console.log(`axe: ${pages} page checks, ${Object.keys(axeHits).length} rule(s) violated`);

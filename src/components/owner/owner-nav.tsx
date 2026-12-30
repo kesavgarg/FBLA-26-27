@@ -7,6 +7,7 @@ import { cx } from "@/lib/utils";
 const TABS = [
   { href: "/owner", label: "Overview" },
   { href: "/owner/reports", label: "Reports" },
+  { href: "/owner/restock", label: "Restock" },
   { href: "/owner/audit", label: "Audit log" },
   { href: "/owner/users", label: "Users & roles" },
   { href: "/owner/settings", label: "Store settings" },

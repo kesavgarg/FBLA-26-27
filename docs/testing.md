@@ -10,6 +10,7 @@ npm run seed:users        # demo accounts + demo data
 npm run dev               # in another terminal
 npm test                  # unit tests (Vitest)
 npm run test:e2e          # browser + database tests (Playwright)
+npm run test:outage       # the site with no database (needs none of the above)
 ```
 
 ## Automated tests
@@ -102,6 +103,11 @@ These call Supabase directly with the public key, as an attacker could from a br
 | 2026-11-26 | Phase 6 full suite | 72 unit + 47 / 48 → fixed → 48 / 48 browser/database passed | The one failure was the test itself: the owner chart became a labelled group of bars (accessibility fix), so the test now looks for a group, not an image. Lint, typecheck and production build passed. |
 | 2026-11-29 | Menu, velour checkout button, big cursor | 76 unit + 50 / 50 browser/database passed | User found the ☰ menu see-through below the header: the header's blur trapped the `position: fixed` panel inside the header box. Fixed with a portal; new test checks the panel covers the screen. Checkout's Place order is now a velour button that submits the same form (all checkout tests pass through it). New Big cursor option: unit tests for the settings cookie (old cookies still read) and a browser test that it names what it points at and survives a reload. |
 | 2026-11-29 | Accessibility + layout audit | 0 issues, no sideways scroll | axe-core on 29 pages × normal and High Contrast + Large Text + Big cursor (58 checks); every page at 1280, 390, 320 px and 390 px Large Text. Script: `presentation/tools/audit.mjs`. |
+| 2026-12-29 | Live site down | found + fixed in code | Home and Shop returned error 500 because the hosted database could not be found. The pages now fall back to a saved catalog. |
+| 2026-12-29 | No-database tests (new) | 7 / 7 passed | The production build with a database address that doesn't exist: home, shop, search, product, Spanish notice, sign-in message, private pages, health check. |
+| 2026-12-29 | Unit | 119 / 119 passed | New: spelling suggestions, budget plan (checked against a try-everything search on 150 random carts), buy it again, restock forecast, outage detection. |
+| 2026-12-29 | Full browser suite | 59 passed, 2 failed, 5 not run → 65 / 66 → fixed → 66 / 66 passed | The first two failures were wording in the tests. The third was a real bug seen in development: a header change had hidden the desktop menu and Sign out. Final run was on the production build. |
+| 2026-12-29 | Accessibility + layout audit | found 2 + fixed → 0 issues | 60 checks. Fixed: menu link text too faint; Larger Text made signed-in pages scroll sideways at 1280 px. Also fixed cart pictures stretching on phones. |
 
 ## Manual checks still to do
 

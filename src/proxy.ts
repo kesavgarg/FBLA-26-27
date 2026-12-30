@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { findProtectedArea } from "@/lib/auth/roles";
+import { isOutage } from "@/lib/domain/outage";
 
 /**
  * Runs before every page request (Next.js 16 "proxy", formerly middleware).
@@ -37,10 +38,13 @@ export async function proxy(request: NextRequest) {
   // Verifies the token with Supabase and refreshes it when needed.
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
 
   const { pathname, search } = request.nextUrl;
-  if (!user && findProtectedArea(pathname)) {
+  // During an outage we can't tell who this is, so let the page itself decide:
+  // requireRole() refuses to render and shows the "can't reach" message.
+  if (!user && !isOutage(error) && findProtectedArea(pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.search = `?next=${encodeURIComponent(pathname + search)}`;

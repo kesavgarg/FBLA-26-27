@@ -8,16 +8,16 @@ Goodson Drug Co. has served Cumming since 1959 under the motto *"We Serve to Ser
 
 **Live:** https://goodson-ordering.vercel.app · **Code:** https://github.com/kesavgarg/FBLA-26-27
 
-**Status:** all six build phases are complete and deployed. 76 unit tests and 50 browser/database tests pass (see [docs/testing.md](docs/testing.md)).
+**Status:** all six build phases are complete. 119 unit tests, 66 browser/database tests and 7 no-database tests pass (see [docs/testing.md](docs/testing.md)).
 
 ## What it does
 
 | For | Features |
 |---|---|
-| Customers | Shop with search, filters and live stock · cart with tax, delivery fee and an optional spending limit · checkout for pickup (time slots) or delivery · order tracking and cancel · prescription refills · guided symptom check with an honest **simulated** Apple Watch sample · doctor requests · allergy blocks · Touch ID passkeys |
+| Customers | Shop with search, filters and live stock · spelling help in search · cart with tax, delivery fee and an optional spending limit (with a suggested smallest change when you go over) · checkout for pickup (time slots) or delivery · order tracking, cancel, buy it again and printable receipt · prescription refills · guided symptom check with an honest **simulated** Apple Watch sample · doctor requests · allergy blocks · Touch ID passkeys |
 | Pharmacy staff | Order queue with filters and search · safety check on every order · step-by-step status changes the customer sees · refill queue · inventory (price, stock, new products, low-stock alerts) |
 | Doctor (simulated) | Consult inbox · full patient picture · approve / ask for information / deny · only an approval creates a prescription |
-| Owner | Analytics for any date range · reports with CSV export and print · audit log · user roles · store settings · usability-test log · presenter guide with one-click demo reset |
+| Owner | Analytics for any date range · reports with CSV export and print · restock forecast · audit log · user roles · store settings · usability-test log · presenter guide with one-click demo reset |
 | Everyone | English / Spanish · Large Text, High Contrast and Reduce Motion modes · keyboard access · help assistant · About (heritage timeline) and Privacy pages |
 
 ## Documents
@@ -78,6 +78,9 @@ All share the password in `DEMO_USER_PASSWORD`. Add a Touch ID passkey to each u
 | `npm run build` / `npm start` | Production build / serve it |
 | `npm test` | Unit tests (Vitest) — pure business rules |
 | `npm run test:e2e` | Browser + database tests (Playwright) against localhost + local Supabase (refuses to run against the live database) |
+| `npm run test:outage` | Browser tests of the site with no database at all (needs no setup) |
+| `npm run demo:offline` | Run the whole demo on this Mac without internet. Do `npm run demo:offline -- --prepare` once beforehand, with internet. Resets the local demo data. |
+| `npm run backup:catalog` | Refresh the saved catalog the site shows if the database is down (run after changing products) |
 | `npm run lint` / `npm run typecheck` | Code quality checks |
 | `npm run seed:users` | Create demo accounts + run `reset_demo_data()` |
 | `npm run db:types` | Regenerate TypeScript types from the local database |
@@ -90,6 +93,14 @@ All share the password in `DEMO_USER_PASSWORD`. Add a Touch ID passkey to each u
 - **Three layers of protection** — role checks in server code (`requireRole`), Row Level Security in the database, and transactional database functions for multi-step changes.
 
 Where each feature lives: [docs/feature-map.md](docs/feature-map.md).
+
+## If the database is down
+
+The free Supabase plan pauses a project after about a week without traffic, which once took the live site down.
+
+- **Visitors still see the shop.** The home, shop and product pages switch to a saved catalog, say so, hide stock and pause ordering. Private pages show a "can't load" message with Try again.
+- **`/api/health`** answers `ok` or `unreachable`. Vercel calls it once a day (`vercel.json`), which is meant to keep the project active.
+- **To bring it back:** sign in at supabase.com, open the project and press Restore.
 
 ## Libraries
 

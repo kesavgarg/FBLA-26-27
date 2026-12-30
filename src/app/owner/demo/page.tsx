@@ -50,7 +50,11 @@ const ALTERNATIVES = [
   { title: "Emergency screen", steps: "Symptom check with “Chest pain or pressure” → full-screen Call 911." },
   { title: "Invalid refill", steps: "As Margaret: Refills shows Atorvastatin expired and Levothyroxine with no refills left." },
   { title: "Insufficient inventory / bad input", steps: "Cart: set the thermometer to 5 (“Only 2 left”). Checkout: ZIP 90210 is refused; no pickup time shows an error." },
-  { title: "Budget limit", steps: "Cart → set a $20 spending limit with a $34.99 basket: checkout is blocked with the amount over." },
+  { title: "Budget limit", steps: "Cart → set a $20 spending limit with a $34.99 basket: checkout is blocked with the amount over. “Fit my cart to my limit” then shows the smallest change that fits; press Make these changes." },
+  { title: "Misspelled search", steps: "Shop → search “thermomter”: it finds the thermometer and says what it searched for instead." },
+  { title: "Buy it again", steps: "As Daniel: Orders → a past order → Buy it again. Print receipt on the same page shows the paper version." },
+  { title: "Restock forecast", steps: "As the owner: Restock. Show the formula at the bottom, change “Order enough for” to 60 days, then Download order list." },
+  { title: "No internet at the venue", steps: "Beforehand, with internet, run: npm run demo:offline -- --prepare. At the venue run: npm run demo:offline. It resets the demo data and runs everything on this Mac." },
 ];
 
 /** Everything needed to present: the 7-minute plan, accounts, the 13-step demo, alternatives, reset. */

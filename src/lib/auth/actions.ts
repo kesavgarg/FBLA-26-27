@@ -12,6 +12,7 @@
  */
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isOutage } from "@/lib/domain/outage";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -69,7 +70,8 @@ export async function signInWithPasswordAction(_prev: FormState, formData: FormD
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error || !data.user) {
-    const formError: ErrorKey = error?.status === 429 ? "tooManyRequests" : "badCredentials";
+    // Never blame the password when the real problem is the connection.
+    const formError: ErrorKey = isOutage(error) ? "serviceDown" : error?.status === 429 ? "tooManyRequests" : "badCredentials";
     return { status: "error", formError, values };
   }
 
@@ -116,7 +118,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
     const taken = createError.code === "email_exists" || /already/i.test(createError.message);
     return taken
       ? { status: "error", fieldErrors: { email: "emailTaken" }, values }
-      : { status: "error", formError: "generic", values };
+      : { status: "error", formError: isOutage(createError) ? "serviceDown" : "generic", values };
   }
 
   // Sign the new user in on this browser.
@@ -159,6 +161,7 @@ export async function recoverAction(_prev: FormState, formData: FormData): Promi
   if (error?.status === 429) {
     return { status: "error", formError: "tooManyRequests", values };
   }
+  if (isOutage(error)) return { status: "error", formError: "serviceDown", values };
   return { status: "success", values };
 }
 

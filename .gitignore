@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-outage/
 out/
 .env*
 !.env.example
@@ -9,6 +10,8 @@ supabase/.branches/
 playwright-report/
 test-results/
 .taste-skill/
+.claude-flow/
+.swarm/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts

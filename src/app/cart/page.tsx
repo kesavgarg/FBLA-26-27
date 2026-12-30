@@ -1,4 +1,5 @@
 import { ShoppingBag } from "lucide-react";
+import { BudgetFit } from "@/components/shop/budget-fit";
 import { BudgetForm } from "@/components/shop/budget-form";
 import { CartLineRow } from "@/components/shop/cart-line-row";
 import { PriceSummary } from "@/components/shop/price-summary";
@@ -8,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { requireRole } from "@/lib/auth/session";
 import { getBudgetLimit, getCart } from "@/lib/data/cart";
 import { getStoreSettings } from "@/lib/data/catalog";
-import { checkBudget } from "@/lib/domain/budget";
+import { checkBudget, planWithinBudget } from "@/lib/domain/budget";
 import { fillTemplate } from "@/lib/domain/db-errors";
 import { maxOrderableQuantity } from "@/lib/domain/inventory";
 import { calculateOrderTotals } from "@/lib/domain/pricing";
@@ -52,6 +53,10 @@ export default async function CartPage() {
     settings,
   );
   const budget = checkBudget(totals.totalCents, limit);
+  const plan =
+    budget.status === "over" && limit
+      ? planWithinBudget(lines.map((line) => ({ ...line, unitPriceCents: line.priceCents })), limit, settings.taxRateBps)
+      : null;
   const stockProblem = lines.find((line) => line.quantity > line.stock);
 
   return (
@@ -90,6 +95,9 @@ export default async function CartPage() {
                 {fillTemplate(t.cart.budgetOver, [formatCents(budget.overByCents), formatCents(limit ?? 0)])}
               </Alert>
             )}
+            {/* A plan that would empty the cart is no help, so it isn't offered. */}
+            {plan && plan.totalCents > 0 && <BudgetFit plan={plan} hasPrescription={lines.some((line) => line.requiresRx)} />}
+            {budget.status === "over" && !plan && <Alert tone="info">{t.cart.fitRxOver}</Alert>}
             {budget.status === "within" && (
               <Alert tone={budget.percentUsed >= 90 ? "warning" : "info"}>
                 {fillTemplate(t.cart.budgetWithin, [formatCents(budget.remainingCents), formatCents(limit ?? 0)])}
